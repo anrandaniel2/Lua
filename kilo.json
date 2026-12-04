@@ -6,7 +6,7 @@
       "npm": "@ai-sdk/openai-compatible",
       "name": "NVIDIA via Cloudflare",
       "options": {
-        "baseURL": "https://workers.dev",
+        "baseURL": "https://kilo.anrandaniel2.workers.dev/",
         "apiKey": "{env:NVIDIA_API_KEY}",
         "timeout": 120000
       },
