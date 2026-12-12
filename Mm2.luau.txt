@@ -214,6 +214,11 @@ local function safeRequire(mod)
 end
 genv.safeRequire = safeRequire
 
+-- Shared by the window constructor and the settings controls created after the boot block.
+local themeNames = { "Default", "Rose", "Amethyst", "Cobalt", "Ember", "Frost" }
+local selectedTheme = "Rose"
+local applyWindowBackground
+
 do
 	local tbl2 = { Name = "Unknown executor", IsXeno = false, IsDelta = false }
 
@@ -736,39 +741,7 @@ foxnameMM2Runtime.rayfield = Rayfield
 		end
 	end)
 
-	-- Rayfield Gen 2 theme. Rose keeps the pink/red accent the menu has always used.
-	local MM2Theme = {
-		WindowColor = ColorSequence.new({
-			ColorSequenceKeypoint.new(0, Color3.fromRGB(28, 10, 18)),
-			ColorSequenceKeypoint.new(1, Color3.fromRGB(46, 16, 30)),
-		}),
-		ElementGradient = ColorSequence.new({
-			ColorSequenceKeypoint.new(0, Color3.fromRGB(52, 20, 34)),
-			ColorSequenceKeypoint.new(1, Color3.fromRGB(42, 16, 28)),
-		}),
-		ElementStroke = Color3.fromRGB(96, 42, 64),
-		TabBackground = ColorSequence.new(Color3.fromRGB(58, 22, 38), Color3.fromRGB(42, 16, 28)),
-		TabStroke = ColorSequence.new(Color3.fromRGB(122, 64, 94), Color3.fromRGB(70, 34, 52)),
-		ContentColor = Color3.fromRGB(255, 236, 242),
-		TitlingColor = Color3.fromRGB(255, 186, 220),
-		AccentColor = Color3.fromRGB(255, 64, 96),
-		AccentStroke = Color3.fromRGB(255, 132, 164),
-		AccentGlow = 0.5,
-		SliderProgress = ColorSequence.new(Color3.fromRGB(255, 64, 96), Color3.fromRGB(255, 132, 164)),
-		ToggleTrack = Color3.fromRGB(255, 64, 96),
-		ToggleTrackTransparency = 0.35,
-		ToggleKnobOff = Color3.fromRGB(255, 255, 255),
-		ToggleKnobOffTransparency = 0.85,
-		PlaceholderColor = Color3.fromRGB(214, 170, 190),
-		SurfaceStroke = Color3.fromRGB(255, 190, 214),
-		DropdownHighlight = Color3.fromRGB(255, 186, 220),
-		ErrorColor = Color3.fromRGB(255, 92, 116),
-		ErrorStrokeColor = Color3.fromRGB(255, 150, 170),
-		LiveAnimation = true,
-	}
-
-	local themeNames = { "Rose" }
-	local nowUsingTheme = themeNames[1]
+	-- Rayfield Gen 2 themes are selected by name in the built-in Settings page.
 
 	local function fn19(arg, arg2, arg3)
 		local n2 = #arg
@@ -796,7 +769,7 @@ foxnameMM2Runtime.rayfield = Rayfield
 		showName = "MM2",
 		showIcon = "rbxassetid://133245078123989",
 		sidebarLayout = true,
-		theme = MM2Theme,
+		theme = selectedTheme,
 		configuration = {
 			autoSave = true,
 			autoLoad = true,
@@ -806,6 +779,71 @@ foxnameMM2Runtime.rayfield = Rayfield
 	})
 
 	foxnameMM2Runtime.window = Window
+
+	local windowBackgroundImage
+	local windowBackgroundCorner
+	applyWindowBackground = function(imageId)
+		if not Window or not Window.main or not Window.main.Parent then
+			return false
+		end
+
+		imageId = tostring(imageId or "")
+		if imageId == "" or imageId == "rbxassetid://0" then
+			if windowBackgroundImage then
+				windowBackgroundImage.Visible = false
+			end
+			Window.main.BackgroundTransparency = 0
+			return true
+		end
+
+		if not windowBackgroundImage then
+			local backgroundImage = Instance.new("ImageLabel")
+			backgroundImage.Name = "FoxnameWindowBackground"
+			backgroundImage.BackgroundTransparency = 1
+			backgroundImage.Position = UDim2.fromScale(0, 0)
+			backgroundImage.Size = UDim2.fromScale(1, 1)
+			backgroundImage.ScaleType = Enum.ScaleType.Crop
+			backgroundImage.ImageTransparency = 0.4
+			local canSetZIndex = pcall(function()
+				backgroundImage.ZIndex = 0
+			end)
+			if not canSetZIndex then
+				backgroundImage:Destroy()
+				return false
+			end
+			backgroundImage.Parent = Window.main
+
+			local corner = Instance.new("UICorner")
+			corner.CornerRadius = Window.windowCorner and Window.windowCorner.CornerRadius or UDim.new(0, 0)
+			corner.Parent = backgroundImage
+			windowBackgroundImage = backgroundImage
+			windowBackgroundCorner = corner
+
+			Window.main:GetPropertyChangedSignal("BackgroundTransparency"):Connect(function()
+				if windowBackgroundImage and windowBackgroundImage.Visible and Window.main.BackgroundTransparency ~= 1 then
+					Window.main.BackgroundTransparency = 1
+				end
+			end)
+
+			if Window.windowCorner then
+				Window.windowCorner:GetPropertyChangedSignal("CornerRadius"):Connect(function()
+					if windowBackgroundCorner then
+						windowBackgroundCorner.CornerRadius = Window.windowCorner.CornerRadius
+					end
+				end)
+			end
+		end
+
+		local ok = pcall(function()
+			windowBackgroundImage.Image = imageId
+		end)
+		if not ok then
+			return false
+		end
+		windowBackgroundImage.Visible = true
+		Window.main.BackgroundTransparency = 1
+		return true
+	end
 
 	Window:CreateTag({ text = "Release", color = Color3.fromRGB(255, 13, 49) })
 
@@ -838,29 +876,48 @@ foxnameMM2Runtime.rayfield = Rayfield
 	isOwner = false
 
 	local function fn20()
-		local discordTab = Window:CreateTab({ name = "Discord" })
+		-- Use Rayfield's cached icon assets so the sidebar remains populated in secure mode.
+		local tabIcons = {
+			Discord = 111263549366178,
+			Compatibility = 125626312718314,
+			Visuals = 129180860773723,
+			Crosshair = 100604009889706,
+			Combat = 88479147175134,
+			Misc = 91452555903853,
+			Player = 80387863064905,
+			Farm = 125823673784681,
+			Anims = 88738500661569,
+			Radio = 83277910885129,
+			Teleports = 108115485663409,
+		}
+
+		local discordTab = Window:CreateTab({ name = "Discord", icon = tabIcons.Discord })
 		budgetYield()
-		local compatTab = Window:CreateTab({ name = "UNC / sUNC" })
+		local compatTab = Window:CreateTab({ name = "UNC / sUNC", icon = tabIcons.Compatibility })
 		budgetYield()
-		local visualsTab = Window:CreateTab({ name = "Visuals" })
+		local visualsTab = Window:CreateTab({ name = "Visuals", icon = tabIcons.Visuals })
 		budgetYield()
-		local crosshairTab = Window:CreateTab({ name = "Crosshair" })
+		local crosshairTab = Window:CreateTab({ name = "Crosshair", icon = tabIcons.Crosshair })
 		budgetYield()
-		local combatTab = Window:CreateTab({ name = "Combat" })
+		local combatTab = Window:CreateTab({ name = "Combat", icon = tabIcons.Combat })
 		budgetYield()
-		local miscTab = Window:CreateTab({ name = "Misc" })
+		local miscTab = Window:CreateTab({ name = "Misc", icon = tabIcons.Misc })
 		budgetYield()
-		local movementTab = Window:CreateTab({ name = "Player" })
+		local movementTab = Window:CreateTab({ name = "Player", icon = tabIcons.Player })
 		budgetYield()
-		local farmTab = Window:CreateTab({ name = "Farm" })
+		local farmTab = Window:CreateTab({ name = "Farm", icon = tabIcons.Farm })
 		budgetYield()
-		local animsTab = Window:CreateTab({ name = "Anims" })
+		local animsTab = Window:CreateTab({ name = "Anims", icon = tabIcons.Anims })
 		budgetYield()
-		local radioTab = Window:CreateTab({ name = "Radio" })
+		local radioTab = Window:CreateTab({ name = "Radio", icon = tabIcons.Radio })
 		budgetYield()
-		local teleportsTab = Window:CreateTab({ name = "Teleports" })
+		local teleportsTab = Window:CreateTab({ name = "Teleports", icon = tabIcons.Teleports })
 		budgetYield()
-		local settingsTab = Window:CreateTab({ name = "Settings" })
+		local settingsTab = Window.rfSettings
+		assert(settingsTab, "Rayfield Gen 2 Settings tab is unavailable")
+		-- The built-in tab defaults to transient settings; let the MM2 config flags on this tab
+		-- persist without changing the already-built Rayfield preferences above them.
+		settingsTab.forgetState = false
 		budgetYield()
 
 		local tbl3 = {
@@ -939,7 +996,7 @@ foxnameMM2Runtime.rayfield = Rayfield
 			local guild = arg.guild
 			local icon = type(guild.icon) == "string"
 				and ("https://cdn.discordapp.com/icons/" .. tostring(guild.id) .. "/" .. guild.icon .. ".png?size=1024")
-				or "messages-square"
+				or "rbxassetid://111263549366178"
 
 			pcall(function()
 				v11:SetTitle(tostring(guild.name or "Foxname Community"))
@@ -961,7 +1018,7 @@ foxnameMM2Runtime.rayfield = Rayfield
 		pcall(function()
 			v11:SetTitle("Foxname Community")
 			v11:Set("Live Discord information is unavailable.\n" .. str3)
-			v11:SetImage("wifi-off", 34)
+			v11:SetImage("rbxassetid://111263549366178", 34)
 		end)
 
 		if arg2 then
@@ -983,7 +1040,7 @@ foxnameMM2Runtime.rayfield = Rayfield
 
 	Tabs.Discord:CreateButton({
 		name = "Copy Discord Invite",
-		icon = "copy",
+		icon = 125626312718314,
 		callback = function()
 			if fn22(str3) then
 				Window:Notify({ Title = "Discord", Content = "Invite copied to clipboard", Duration = 2 })
@@ -997,7 +1054,7 @@ foxnameMM2Runtime.rayfield = Rayfield
 
 	Tabs.Discord:CreateButton({
 		name = "Refresh Discord Info",
-		icon = "refresh-cw",
+		icon = 100604009889706,
 		callback = function()
 			fn25(true)
 		end
@@ -1013,7 +1070,7 @@ foxnameMM2Runtime.rayfield = Rayfield
 	Tabs.Compatibility:CreateText({
 		name = "Executor: " .. v10.executor,
 		text = "Compatibility: " .. tostring(v10.score) .. "%\n" .. table.concat(tbl3, "\n"),
-		icon = v10.score == 100 and "badge-check" or "triangle-alert"
+		icon = v10.score == 100 and 125626312718314 or 83277910885129
 	})
 
 	budgetYield()
@@ -1021,7 +1078,7 @@ foxnameMM2Runtime.rayfield = Rayfield
 	Tabs.Compatibility:CreateText({
 		name = "Feature Support",
 		text = #v10.unsupported == 0 and "No unsupported script features were detected." or "These features may not work:\n- " .. table.concat(v10.unsupported, "\n- "),
-		icon = #v10.unsupported == 0 and "circle-check" or "list-x"
+		icon = #v10.unsupported == 0 and 125626312718314 or 83277910885129
 	})
 
 	local function foxnameSendCompatibilityReport(arg, arg2)
@@ -13242,7 +13299,7 @@ Hub.TouchButtons.SetQuickMenuOpen = function(arg, arg2)
 	local button = Hub.QuickMenuState.button
 
 	if button and button.Parent then
-		button.Text = Hub.QuickMenuState.open and "Ã—" or "Quick"
+		button.Text = Hub.QuickMenuState.open and "×" or "Quick"
 	end
 
 	Hub.TouchButtons.PositionQuickMenuActions(arg2 ~= false)
@@ -15004,7 +15061,7 @@ local function fn37()
 
 	Tabs.Anims:CreateButton({
 		name = "Sync Selected Animation",
-		icon = "download",
+		icon = 125823673784681,
 		callback = function()
 			Hub.SyncReadySelectorEmote(name)
 		end
@@ -15433,7 +15490,7 @@ do
 	Tabs.Radio:CreateText({
 		name = "FE Radio",
 		text = "Server (FE) uses MM2's replicated radio and requires Radio access. Local mode is heard only by you.",
-		icon = "radio"
+		icon = 111263549366178
 	})
 
 	Tabs.Radio:CreateInput({
@@ -15496,14 +15553,14 @@ range = { 0, 100 },
 	})
 
 	Tabs.Radio:CreateButton({
- name = "Play Radio",
- icon = "play",
- callback = fn45
+		name = "Play Radio",
+		icon = 100604009889706,
+		callback = fn45
 	})
 	Tabs.Radio:CreateButton({
- name = "Stop Radio",
- icon = "square",
- callback = fn46
+		name = "Stop Radio",
+		icon = 83277910885129,
+		callback = fn46
 	})
 
 	Hub.CleanupRadio = function()
@@ -17029,7 +17086,7 @@ end)
 
 Tabs.Farm:CreateButton({
 	name = "Test Webhook",
-	icon = "send",
+	icon = 111263549366178,
 	callback = function()
 		if tostring(Hub.CoinFarm.webhookUrl or "") == "" then
 			Window:Notify({ Title = "Coin Farm Webhook", Content = "Save a webhook URL first.", Duration = 3 })
@@ -17237,7 +17294,7 @@ Hub.CoinFarm.UpdateXPFarmLock()
 
 Hub.CoinFarm.speedControl = Tabs.Farm:CreateSlider({
 	name = "Coin Farm Speed",
-	description = "Movement & Tween speed for collecting coins",
+	description = "Movement and tween speed for collecting coins",
 	flag = "Farm_CoinFarmSpeed",
 range = { 10, 60 },
 			value = Hub.CoinFarm.speed,
@@ -20570,7 +20627,7 @@ Hub.ApplyAutoLoadConfig = nil
 
 local function fn39()
 	Tabs.Settings:CreateSection({
- name = "Mobile Button Style"
+		name = "Mobile Button Style"
 	})
 
 	Tabs.Settings:CreateColorPicker({
@@ -20604,35 +20661,30 @@ local function fn39()
 		return nil
 	end
 
-	local tbl7 = {}
-
-	for k in pairs(themeNames) do
-		table.insert(tbl7, k)
-	end
-
-	local nowUsingTheme = tbl7[1]
 	budgetYield()
 
 	Tabs.Settings:CreateSection({
- name = "Theme / Background"
+		name = "Theme / Background"
 	})
 
 	Tabs.Settings:CreateDropdown({
 		name = "Select Theme",
 		flag = "Settings_Theme",
-		options = tbl7,
-		value = tbl7[1],
+		options = themeNames,
+		value = selectedTheme,
 		callback = function(arg)
-			nowUsingTheme = arg
+			if table.find(themeNames, arg) then
+				selectedTheme = arg
+			end
 		end
 	})
 
 	Tabs.Settings:CreateButton({
 		name = "Apply Theme",
 		callback = function()
-			if nowUsingTheme then
-				Window:ChangeTheme(MM2Theme)
-				Window:Notify({ Title = "Theme Applied", Content = "Now using theme: " .. nowUsingTheme, Duration = 2 })
+			if selectedTheme then
+				Window:ChangeTheme(selectedTheme)
+				Window:Notify({ Title = "Theme Applied", Content = "Now using theme: " .. selectedTheme, Duration = 2 })
 			else
 				Window:Notify({ Title = "Error", Content = "No theme selected!", Duration = 2 })
 			end
@@ -20640,7 +20692,7 @@ local function fn39()
 	})
 
 	local tbl8 = {
-		["No Background"] = "rbxassetid://0",
+		["No Background"] = "",
 		Main = "rbxassetid://82503368188240",
 		Extra = "rbxassetid://75141440720375",
 		["Extra 1"] = "rbxassetid://131127340766745",
@@ -20649,6 +20701,7 @@ local function fn39()
 	}
 
 	local main = tbl8.Main
+	applyWindowBackground(main)
 
 	Tabs.Settings:CreateDropdown({
 		name = "Select Background",
@@ -20656,14 +20709,12 @@ local function fn39()
 		options = { "No Background", "Main", "Extra", "Extra 1", "Extra 2", "Furina" },
 		value = "Main",
 		callback = function(arg)
-			main = tbl8[arg]
-
-			pcall(function()
-				Window:SetBackgroundImage(main)
-			end)
+			main = tbl8[arg] or ""
+			if not applyWindowBackground(main) then
+				Window:Notify({ Title = "Background Image", Content = "Could not apply that background image.", Duration = 3 })
+			end
 		end
 	})
-
 	Tabs.Settings:CreateInput({
 		name = "Background ID / URL",
 		flag = "Settings_CustomBackground",
@@ -20674,28 +20725,24 @@ local function fn39()
 			if v9 == nil then
 				Window:Notify({
 					Title = "Invalid URL",
-					Content = "Use rbxassetid://<id> or https:// URL",
+					Content = "Use a numeric Roblox asset ID or an https URL",
 					Duration = 2,
 				})
 
 				return
 			end
 
-			if v9 == "" then
-				return
-			end
 			main = v9
-
-			pcall(function()
-				Window:SetBackgroundImage(main)
-			end)
+			if not applyWindowBackground(main) then
+				Window:Notify({ Title = "Background Image", Content = "Could not apply that background image.", Duration = 3 })
+			end
 		end
 	})
 
 	budgetYield()
 
 	Tabs.Settings:CreateSection({
- name = "Keybind"
+		name = "Keybind"
 	})
 
 	Tabs.Settings:CreateKeybind({
@@ -21589,9 +21636,9 @@ end
 					end
 				end)
 
-				if nowUsingTheme then
+				if selectedTheme then
 					pcall(function()
-						Window:ChangeTheme(MM2Theme)
+						Window:ChangeTheme(selectedTheme)
 					end)
 				end
 
@@ -21692,9 +21739,9 @@ end
 			fn65(v12)
 			budgetYield()
 
-			if nowUsingTheme then
+			if selectedTheme then
 				pcall(function()
-					Window:ChangeTheme(MM2Theme)
+					Window:ChangeTheme(selectedTheme)
 				end)
 				budgetYield()
 			end
@@ -22374,14 +22421,45 @@ do
 	Hub.TriggerAutoShootInput = function()
 		local autoShootState = Hub.AutoShootState
 		local now = os.clock()
-		if now < autoShootState.nextInputAt then
+		if autoShootState.inputBusy or now < autoShootState.nextInputAt then
 			return false
 		end
-		autoShootState.nextInputAt = now + 0.15
-		if Hub.UpdateAutoShoot then
-			return Hub.UpdateAutoShoot()
-		end
-		return false
+
+		local inputCooldown = math.max(tonumber(autoShootState.inputCooldown) or 0.18, 0)
+		local retryInterval = math.max(tonumber(autoShootState.retryInterval) or 0.1, 0.05)
+		local tapWindow = math.max(tonumber(autoShootState.tapWindow) or 2.25, 0)
+		autoShootState.nextInputAt = now + inputCooldown
+		autoShootState.inputBusy = true
+		autoShootState.inputGeneration = (autoShootState.inputGeneration or 0) + 1
+		local generation = autoShootState.inputGeneration
+
+		task.spawn(function()
+			local deadline = now + tapWindow
+			repeat
+				if autoShootState.inputGeneration ~= generation or not foxnameMM2Runtime.alive or isTerminated then
+					break
+				end
+				if type(Hub.UpdateAutoShoot) ~= "function" then
+					break
+				end
+
+				local ok, fired = pcall(Hub.UpdateAutoShoot)
+				if ok and fired then
+					break
+				end
+
+				local remaining = deadline - os.clock()
+				if remaining <= 0 then
+					break
+				end
+				task.wait(math.min(retryInterval, remaining))
+			until false
+
+			if autoShootState.inputGeneration == generation then
+				autoShootState.inputBusy = false
+			end
+		end)
+		return true
 	end
 
 	Hub.ToggleAutoShoot = function(arg)

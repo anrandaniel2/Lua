@@ -35,6 +35,77 @@ if (!/sidebarLayout\s*=\s*true/.test(source)) {
   throw new Error('Rayfield window must enable sidebarLayout so tabs render in the Gen 2 sidebar.');
 }
 
+const tabDeclarations = [...source.matchAll(/Window:CreateTab\(\s*\{([^}]+)\}\s*\)/g)];
+const visibleTabs = tabDeclarations.filter(([, properties]) => !/neglectSelector\s*=\s*true/.test(properties));
+if (visibleTabs.length !== 11 || visibleTabs.some(([, properties]) => !/\bicon\s*=/.test(properties))) {
+  throw new Error('Every visible script tab must use a Gen 2 icon, and no extra Settings tab may be created.');
+}
+const builtInIconIds = new Set([
+  '83277910885129', '108115485663409', '88738500661569', '129180860773723',
+  '100604009889706', '88479147175134', '125626312718314', '91452555903853',
+  '111263549366178', '125823673784681', '80387863064905',
+]);
+const tabIconBlock = source.match(/local tabIcons = \{([\s\S]*?)\n\s*\}/);
+const tabIconIds = tabIconBlock ? [...tabIconBlock[1].matchAll(/=\s*(\d+)/g)].map(([, id]) => id) : [];
+if (tabIconIds.length !== 11 || tabIconIds.some((id) => !builtInIconIds.has(id))) {
+  throw new Error('Visible tabs must use Rayfield Gen 2 cached icon IDs.');
+}
+const componentIconLines = source.split('\n').filter((line) => /^\s*icon\s*=/.test(line) && !line.includes('rbxassetid://'));
+const unsupportedIconIds = componentIconLines.flatMap((line) => line.match(/\b\d{10,}\b/g) ?? [])
+  .filter((id) => !builtInIconIds.has(id));
+if (unsupportedIconIds.length > 0) {
+  throw new Error(`Unsupported Rayfield icon IDs: ${[...new Set(unsupportedIconIds)].join(', ')}`);
+}
+if (/Window:CreateTab\(\s*\{[^}]*name\s*=\s*["']Settings["']/.test(source)) {
+  throw new Error('Use Rayfield\'s built-in Settings tab instead of creating another Settings tab.');
+}
+if (!/local settingsTab\s*=\s*Window\.rfSettings/.test(source)
+  || !/settingsTab\.forgetState\s*=\s*false/.test(source)
+  || !/Settings\s*=\s*settingsTab/.test(source)) {
+  throw new Error('Script Settings controls must be attached to Rayfield\'s built-in Settings tab.');
+}
+
+const firstBootBlock = source.indexOf('\ndo\n');
+const themeDeclaration = source.indexOf('local themeNames = { "Default", "Rose", "Amethyst", "Cobalt", "Ember", "Frost" }');
+const selectedThemeDeclaration = source.indexOf('local selectedTheme = "Rose"');
+const backgroundHelperDeclaration = source.indexOf('local applyWindowBackground');
+if (firstBootBlock < 0 || themeDeclaration < 0 || themeDeclaration > firstBootBlock
+  || selectedThemeDeclaration < 0 || selectedThemeDeclaration > firstBootBlock
+  || backgroundHelperDeclaration < 0 || backgroundHelperDeclaration > firstBootBlock
+  || !/options\s*=\s*themeNames/.test(source)
+  || !/value\s*=\s*selectedTheme/.test(source)
+  || !/table\.find\(themeNames, arg\)/.test(source)
+  || /pairs\(themeNames\)|MM2Theme|Window:ChangeTheme\(MM2Theme\)|Window:SetBackgroundImage/.test(source)
+  || !/Window:ChangeTheme\(selectedTheme\)/.test(source)) {
+  throw new Error('Theme/background state must be declared outside the boot block and apply the selected Gen 2 theme.');
+}
+if (/\bicon\s*=\s*"(?!rbxasset(?:id|):|rbxthumb:)[^"]+"/.test(source)) {
+  throw new Error('Rayfield Gen 2 image icons must use an asset ID, not an unsupported Lucide name string.');
+}
+const backgroundDropdownStart = source.indexOf('name = "Select Background"');
+const customBackgroundStart = source.indexOf('name = "Background ID / URL"');
+const keybindSectionStart = source.indexOf('name = "Keybind"', customBackgroundStart);
+const backgroundDropdown = source.slice(backgroundDropdownStart, customBackgroundStart);
+const customBackground = source.slice(customBackgroundStart, keybindSectionStart);
+if (backgroundDropdownStart < 0 || customBackgroundStart < 0 || keybindSectionStart < 0
+  || !backgroundDropdown.includes('main = tbl8[arg] or ""')
+  || !backgroundDropdown.includes('applyWindowBackground(main)')
+  || !customBackground.includes('main = v9')
+  || !customBackground.includes('applyWindowBackground(main)')
+  || !source.includes('["No Background"] = ""')) {
+  throw new Error('Preset and custom backgrounds must both use the supported ImageLabel helper.');
+}
+if (/\bdescription\s*=\s*"[^"]*[&<>][^"]*"/i.test(source)) {
+  throw new Error('Descriptions must be plain, RichText-safe copy (avoid raw ampersands or angle brackets).');
+}
+if (source.includes('Ã—') || !source.includes('autoShootState.inputBusy')
+  || !source.includes('autoShootState.inputGeneration')
+  || !source.includes('Hub.TouchButtons.ToggleAutoShootButton(arg)')
+  || !source.includes('Hub.UpdateAutoShoot')
+  || !/task\.wait\(math\.min\(retryInterval, remaining\)\)/.test(source)) {
+  throw new Error('Known UI text corruption or Auto Shoot input wiring regression detected.');
+}
+
 try {
   const bytecode = lua.compile(source);
   if (bytecode.byteLength === 0) {
