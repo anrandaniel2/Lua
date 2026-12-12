@@ -795,6 +795,7 @@ foxnameMM2Runtime.rayfield = Rayfield
 		icon = "rbxassetid://133245078123989",
 		showName = "MM2",
 		showIcon = "rbxassetid://133245078123989",
+		sidebarLayout = true,
 		theme = MM2Theme,
 		configuration = {
 			autoSave = true,
@@ -980,7 +981,7 @@ foxnameMM2Runtime.rayfield = Rayfield
 		end)
 	end
 
-	Tabs.Discord:Button({
+	Tabs.Discord:CreateButton({
 		name = "Copy Discord Invite",
 		icon = "copy",
 		callback = function()
@@ -994,7 +995,7 @@ foxnameMM2Runtime.rayfield = Rayfield
 
 	budgetYield()
 
-	Tabs.Discord:Button({
+	Tabs.Discord:CreateButton({
 		name = "Refresh Discord Info",
 		icon = "refresh-cw",
 		callback = function()
@@ -14992,7 +14993,7 @@ local function fn37()
 		end
 	end
 
-	Tabs.Anims:Dropdown({
+	Tabs.Anims:CreateDropdown({
 		name = "Ready Animations",
 		options = { "Fake Dead 1", "Fake Dead 2", "Wall Glitch (GLITCH)" },
 		value = name,
@@ -15001,7 +15002,7 @@ local function fn37()
 		end
 	})
 
-	Tabs.Anims:Button({
+	Tabs.Anims:CreateButton({
 		name = "Sync Selected Animation",
 		icon = "download",
 		callback = function()
@@ -15009,9 +15010,9 @@ local function fn37()
 		end
 	})
 
-	Tabs.Anims:Divider()
+	Tabs.Anims:CreateDivider()
 
-	Tabs.Anims:Input({
+	Tabs.Anims:CreateInput({
 		name = "Add Custom Emote",
 		description = "Emote catalog link or id",
 		callback = function(arg)
@@ -15019,14 +15020,14 @@ local function fn37()
 		end
 	})
 
-	Tabs.Anims:Button({
+	Tabs.Anims:CreateButton({
 		name = "Add Custom Emote",
 		callback = function()
 			fn51(str)
 		end
 	})
 
-	Hub.AutoGunTouchControl = tbl2.General:Toggle({
+	Hub.AutoGunTouchControl = tbl2.General:CreateToggle({
 		name = "Instant Auto Take Gun (Without Teleporting)",
 		flag = "General_InstantAutoTakeGun",
 		value = false,
@@ -15066,7 +15067,7 @@ local function fn37()
 		end
 	end
 
-	tbl2.General:Keybind({
+	tbl2.General:CreateKeybind({
 		name = "Wall Glitch Keybind",
 		flag = "Anims_WallPhaseKeybind",
 		value = "G",
@@ -15075,7 +15076,7 @@ local function fn37()
 		end
 	})
 
-	tbl2.General:Toggle({
+	tbl2.General:CreateToggle({
 		name = "Wall Glitch Button",
 		flag = "Anims_WallPhaseButton",
 		value = false,
@@ -15084,7 +15085,7 @@ local function fn37()
 		end
 	})
 
-	tbl2.General:Dropdown({
+	tbl2.General:CreateDropdown({
 		name = "Wall Glitch Button Size",
 		flag = "Anims_WallPhaseButtonSize",
 		options = { "Small", "Medium", "Large" },
@@ -15097,7 +15098,7 @@ local function fn37()
 		end
 	})
 
-	tbl2.General:Dropdown({
+	tbl2.General:CreateDropdown({
 		name = "Wall Glitch Button Shape",
 		flag = "Anims_WallPhaseButtonShape",
 		options = { "Square", "Rectangle" },
@@ -15109,7 +15110,7 @@ local function fn37()
 		end
 	})
 
-	tbl2.General:ColorPicker({
+	tbl2.General:CreateColorPicker({
 		name = "Wall Glitch Icon Color",
 		flag = "Anims_WallPhaseButtonColor",
 		value = Hub.WallPhaseButtonState.outlineColor,
@@ -15119,7 +15120,7 @@ local function fn37()
 		end
 	})
 
-	tbl2.General:Toggle({
+	tbl2.General:CreateToggle({
 		name = "Wall Glitch Button Draggable",
 		flag = "Anims_WallPhaseButtonDraggable",
 		value = Hub.WallPhaseButtonState.draggable,
@@ -15130,14 +15131,14 @@ local function fn37()
 
 	budgetYield()
 
-	Tabs.Anims:Button({
+	Tabs.Anims:CreateButton({
 		name = "Sync In-Game Emotes",
 		callback = function()
 			fn54()
 		end
 	})
 
-	Tabs.Anims:Toggle({
+	Tabs.Anims:CreateToggle({
 		name = "Auto Sync In-Game Emotes",
 		flag = "Anims_AutoSyncInGameEmotes",
 		value = false,
@@ -15150,7 +15151,7 @@ local function fn37()
 		end
 	})
 
-	v10 = Tabs.Anims:Dropdown({
+	v10 = Tabs.Anims:CreateDropdown({
 		name = "Play Emote",
 		options = { "None" },
 		value = "None",
@@ -15159,7 +15160,7 @@ local function fn37()
 		end
 	})
 
-	Tabs.Anims:Slider({
+	Tabs.Anims:CreateSlider({
 		name = "Animation Speed",
 		flag = "Anims_AnimationSpeed",
 range = { 0.1, 3 },
@@ -15174,16 +15175,16 @@ range = { 0.1, 3 },
 		end
 	})
 
-	Tabs.Anims:Divider()
+	Tabs.Anims:CreateDivider()
 
-	Tabs.Anims:Button({
+	Tabs.Anims:CreateButton({
 		name = "Sync In-Game Items",
 		callback = function()
 			fn57(false)
 		end
 	})
 
-	Tabs.Anims:Toggle({
+	Tabs.Anims:CreateToggle({
 		name = "Auto Sync In-Game Items",
 		flag = "Anims_AutoSyncInGameItems",
 		value = false,
@@ -15196,7 +15197,7 @@ range = { 0.1, 3 },
 		end
 	})
 
-	v11 = Tabs.Anims:Dropdown({
+	v11 = Tabs.Anims:CreateDropdown({
 		name = "In-Game Item",
 		options = { "(No synced items)" },
 		value = nil,
@@ -15207,7 +15208,7 @@ range = { 0.1, 3 },
 		end
 	})
 
-	Tabs.Anims:Button({
+	Tabs.Anims:CreateButton({
 		name = "Equip Selected Item",
 		callback = function()
 			fn58(v12)
@@ -15435,7 +15436,7 @@ do
 		icon = "radio"
 	})
 
-	Tabs.Radio:Input({
+	Tabs.Radio:CreateInput({
 		name = "Audio ID",
 		Placeholder = "Enter a Roblox audio ID",
 		ClearTextOnFocus = false,
@@ -15444,7 +15445,7 @@ do
 		end
 	})
 
-	Tabs.Radio:Dropdown({
+	Tabs.Radio:CreateDropdown({
 		name = "Radio Mode",
 		flag = "Radio_Mode",
 		options = { "Server (FE)", "Local" },
@@ -15459,7 +15460,7 @@ do
 
 	budgetYield()
 
-	Tabs.Radio:Slider({
+	Tabs.Radio:CreateSlider({
 		name = "Local Volume",
 		flag = "Radio_LocalVolume",
 range = { 0, 100 },
@@ -15474,7 +15475,7 @@ range = { 0, 100 },
 		end
 	})
 
-	Tabs.Radio:Toggle({
+	Tabs.Radio:CreateToggle({
 		name = "Loop Local Radio",
 		flag = "Radio_LocalLoop",
 		value = false,
@@ -15487,19 +15488,19 @@ range = { 0, 100 },
 		end
 	})
 
-	Tabs.Radio:Toggle({
+	Tabs.Radio:CreateToggle({
 		name = "Mute Other Players' Radios",
 		flag = "Radio_MuteOthers",
 		value = false,
 		callback = fn41
 	})
 
-	Tabs.Radio:Button({
+	Tabs.Radio:CreateButton({
  name = "Play Radio",
  icon = "play",
  callback = fn45
 	})
-	Tabs.Radio:Button({
+	Tabs.Radio:CreateButton({
  name = "Stop Radio",
  icon = "square",
  callback = fn46
@@ -15645,7 +15646,7 @@ do
 
 	budgetYield()
 
-	Tabs.ESP:Toggle({
+	Tabs.ESP:CreateToggle({
 		name = "Player ESP",
 		flag = "ESP_Player",
 		callback = function(playerESP)
@@ -15653,7 +15654,7 @@ do
 		end
 	})
 
-	Tabs.ESP:Dropdown({
+	Tabs.ESP:CreateDropdown({
 		name = "Player ESP Style",
 		flag = "ESP_PlayerStyle",
 		options = { "Filled", "Outline" },
@@ -15665,7 +15666,7 @@ do
 		end
 	})
 
-	Tabs.ESP:ColorPicker({
+	Tabs.ESP:CreateColorPicker({
 		name = "Player ESP Color",
 		flag = "ESP_PlayerColor",
 		value = Hub.ESPColors.Innocent,
@@ -15677,7 +15678,7 @@ do
 		end
 	})
 
-	Tabs.ESP:ColorPicker({
+	Tabs.ESP:CreateColorPicker({
 		name = "Murderer ESP Color",
 		flag = "ESP_MurdererColor",
 		value = Hub.ESPColors.Murderer,
@@ -15688,7 +15689,7 @@ do
 		end
 	})
 
-	Tabs.ESP:ColorPicker({
+	Tabs.ESP:CreateColorPicker({
 		name = "Sheriff ESP Color",
 		flag = "ESP_SheriffColor",
 		value = Hub.ESPColors.Sheriff,
@@ -15699,7 +15700,7 @@ do
 		end
 	})
 
-	Tabs.ESP:ColorPicker({
+	Tabs.ESP:CreateColorPicker({
 		name = "Zombie ESP Color",
 		flag = "ESP_ZombieColor",
 		value = Hub.ESPColors.Zombie,
@@ -15710,7 +15711,7 @@ do
 		end
 	})
 
-	Tabs.ESP:Toggle({
+	Tabs.ESP:CreateToggle({
 		name = "Line ESP",
 		flag = "ESP_Line",
 		callback = function(lineESP)
@@ -15718,7 +15719,7 @@ do
 		end
 	})
 
-	Tabs.ESP:Toggle({
+	Tabs.ESP:CreateToggle({
 		name = "Nametag ESP",
 		flag = "ESP_Nametag",
 		callback = function(nametagESP)
@@ -15726,7 +15727,7 @@ do
 		end
 	})
 
-	Tabs.ESP:Toggle({
+	Tabs.ESP:CreateToggle({
 		name = "Gun ESP",
 		flag = "ESP_Gun",
 		callback = function(gunESP)
@@ -15734,7 +15735,7 @@ do
 		end
 	})
 
-	Tabs.ESP:Toggle({
+	Tabs.ESP:CreateToggle({
 		name = "Bullet Tracer",
 		description = "Draws a neon line for your own Sheriff/Hero shots only.",
 		flag = "ESP_BulletTracer",
@@ -15749,7 +15750,7 @@ do
 	})
 end
 
-Tabs.ESP:ColorPicker({
+Tabs.ESP:CreateColorPicker({
 	name = "Bullet Tracer Color",
 	flag = "ESP_BulletTracerColor",
 	value = Hub.BulletTracer.color,
@@ -15760,7 +15761,7 @@ Tabs.ESP:ColorPicker({
 	end
 	})
 
-Tabs.ESP:Slider({
+Tabs.ESP:CreateSlider({
 	name = "Bullet Tracer Duration",
 	flag = "ESP_BulletTracerDuration",
 range = { 1, 5 },
@@ -15773,14 +15774,14 @@ range = { 1, 5 },
 
 budgetYield()
 
-Tabs.ESP:Toggle({
+Tabs.ESP:CreateToggle({
  name = "Coin ESP",
  flag = "ESP_Coin",
  value = false,
  callback = fn34
 	})
 
-Tabs.ESP:Toggle({
+Tabs.ESP:CreateToggle({
 	name = "360 ESP",
 	description = "Shows off-screen arrows for the Murderer, Sheriff and dropped gun.",
 	flag = "ESP_360",
@@ -15790,7 +15791,7 @@ Tabs.ESP:Toggle({
 	})
 
 
-Tabs.ESP:Toggle({
+Tabs.ESP:CreateToggle({
 	name = "Dropped Gun Notify",
 	flag = "ESP_DroppedGunNotify",
 	callback = function(arg)
@@ -15804,7 +15805,7 @@ Tabs.ESP:Toggle({
 	end
 	})
 
-Hub.TouchButtons.XRayToggleControl = Tabs.ESP:Toggle({
+Hub.TouchButtons.XRayToggleControl = Tabs.ESP:CreateToggle({
 	name = "XRay",
 	flag = "ESP_XRay",
 	callback = function(arg)
@@ -15812,7 +15813,7 @@ Hub.TouchButtons.XRayToggleControl = Tabs.ESP:Toggle({
 	end
 	})
 
-Hub.TouchButtons.XRayKeybindControl = Tabs.ESP:Keybind({
+Hub.TouchButtons.XRayKeybindControl = Tabs.ESP:CreateKeybind({
 	name = "XRay Keybind",
 	flag = "ESP_XRayKeybind",
 	value = "V",
@@ -15821,7 +15822,7 @@ Hub.TouchButtons.XRayKeybindControl = Tabs.ESP:Keybind({
 	end
 	})
 
-Tabs.ESP:Toggle({
+Tabs.ESP:CreateToggle({
 	name = "XRay Button",
 	flag = "ESP_XRayButton",
 	value = false,
@@ -15830,7 +15831,7 @@ Tabs.ESP:Toggle({
 	end
 	})
 
-Tabs.ESP:Dropdown({
+Tabs.ESP:CreateDropdown({
 	name = "XRay Button Size",
 	flag = "ESP_XRayButtonSize",
 	options = { "Small", "Medium", "Large" },
@@ -15843,7 +15844,7 @@ Tabs.ESP:Dropdown({
 	end
 	})
 
-Tabs.ESP:Dropdown({
+Tabs.ESP:CreateDropdown({
 	name = "XRay Button Shape",
 	flag = "ESP_XRayButtonShape",
 	options = { "Square", "Rectangle" },
@@ -15855,7 +15856,7 @@ Tabs.ESP:Dropdown({
 	end
 	})
 
-Tabs.ESP:ColorPicker({
+Tabs.ESP:CreateColorPicker({
 	name = "XRay Icon Color",
 	flag = "ESP_XRayButtonColor",
 	value = Hub.XRayButtonState.outlineColor or Hub.TouchButtons.Theme.accentColor,
@@ -15865,7 +15866,7 @@ Tabs.ESP:ColorPicker({
 	end
 	})
 
-Tabs.ESP:Toggle({
+Tabs.ESP:CreateToggle({
 	name = "XRay Button Draggable",
 	flag = "ESP_XRayButtonDraggable",
 	value = Hub.XRayButtonState.draggable,
@@ -16409,7 +16410,7 @@ do
  name = "Shaders & Lighting"
 	})
 
-	Tabs.ESP:Dropdown({
+	Tabs.ESP:CreateDropdown({
 		name = "Shader Preset",
 		flag = "Visuals_WorldPreset",
 		options = {
@@ -16424,7 +16425,7 @@ do
 		callback = fn47
 	})
 
-	Tabs.ESP:Slider({
+	Tabs.ESP:CreateSlider({
 		name = "Reflection Specular Scale",
 		flag = "Visuals_ReflectionScale",
 range = { 0, 1 },
@@ -16442,7 +16443,7 @@ range = { 0, 1 },
  name = "Skybox / Weather"
 	})
 
-	Tabs.ESP:Dropdown({
+	Tabs.ESP:CreateDropdown({
 		name = "Skybox",
 		flag = "Visuals_Skybox",
 		options = { "Default", "Purple Nebula", "Dreamy Sunset", "Redshift" },
@@ -16450,14 +16451,14 @@ range = { 0, 1 },
 		callback = fn41
 	})
 
-	Tabs.ESP:Toggle({
+	Tabs.ESP:CreateToggle({
  name = "Snowflakes",
  flag = "Visuals_Snowflakes",
  value = false,
  callback = fn44
 	})
 
-	Tabs.ESP:Dropdown({
+	Tabs.ESP:CreateDropdown({
 		name = "Snow Density",
 		flag = "Visuals_SnowDensityLevel",
 		options = { "Low", "Medium", "High" },
@@ -16472,14 +16473,14 @@ range = { 0, 1 },
 		end
 	})
 
-	Tabs.ESP:Toggle({
+	Tabs.ESP:CreateToggle({
  name = "Fog",
  flag = "Visuals_Fog",
  value = false,
  callback = fn46
 	})
 
-	worldVisuals.fogColorControl = Tabs.ESP:ColorPicker({
+	worldVisuals.fogColorControl = Tabs.ESP:CreateColorPicker({
 		name = "Fog Color",
 		flag = "Visuals_FogColor",
 		value = worldVisuals.fogColor,
@@ -16506,7 +16507,7 @@ range = { 0, 1 },
 		end
 	end
 
-	Tabs.ESP:Dropdown({
+	Tabs.ESP:CreateDropdown({
 		name = "Fog Density",
 		flag = "Visuals_FogDensityLevel",
 		options = { "Low", "Medium", "High" },
@@ -16558,7 +16559,7 @@ end
 
 budgetYield()
 
-Tabs.Crosshair:Toggle({
+Tabs.Crosshair:CreateToggle({
 	name = "Custom Crosshair",
 	flag = "Visuals_CrosshairEnabled",
 	value = false,
@@ -16567,7 +16568,7 @@ Tabs.Crosshair:Toggle({
 	end
 	})
 
-Tabs.Crosshair:Dropdown({
+Tabs.Crosshair:CreateDropdown({
 	name = "Crosshair Style",
 	flag = "Visuals_CrosshairStyle",
 	options = { "star", "heart", "circle-plus", "crosshair" },
@@ -16583,7 +16584,7 @@ Tabs.Crosshair:Dropdown({
 	end
 	})
 
-Tabs.Crosshair:Dropdown({
+Tabs.Crosshair:CreateDropdown({
 	name = "Crosshair Visibility",
 	flag = "Visuals_CrosshairMode",
 	options = { "Shiftlock / First Person", "Always" },
@@ -16595,7 +16596,7 @@ Tabs.Crosshair:Dropdown({
 	end
 	})
 
-Tabs.Crosshair:Input({
+Tabs.Crosshair:CreateInput({
 	name = "Custom Cursor Name",
 	description = "Enter the name of any cursor from https://lucide.dev/icons",
 	Placeholder = "sparkles",
@@ -16604,7 +16605,7 @@ Tabs.Crosshair:Input({
 	end
 	})
 
-Tabs.Crosshair:Slider({
+Tabs.Crosshair:CreateSlider({
 	name = "Crosshair Size",
 	flag = "Visuals_CrosshairSize",
 range = { 16, 64 },
@@ -16619,7 +16620,7 @@ range = { 16, 64 },
 	end
 	})
 
-Tabs.Crosshair:Toggle({
+Tabs.Crosshair:CreateToggle({
 	name = "RGB Crosshair",
 	flag = "Visuals_CrosshairRGB",
 	value = false,
@@ -16629,7 +16630,7 @@ Tabs.Crosshair:Toggle({
 	end
 	})
 
-Hub.Crosshair.colorControl = Tabs.Crosshair:ColorPicker({
+Hub.Crosshair.colorControl = Tabs.Crosshair:CreateColorPicker({
 	name = "Crosshair Color",
 	flag = "Visuals_CrosshairColor",
 	value = Hub.Crosshair.color,
@@ -16663,7 +16664,7 @@ Tabs.Combat:CreateSection({
  name = "Aim"
 	})
 
-Hub.TouchButtons.AimToggleControl = Tabs.Aim:Toggle({
+Hub.TouchButtons.AimToggleControl = Tabs.Aim:CreateToggle({
 	name = "Aim",
 	flag = "Aim_Enabled",
 	callback = function(arg)
@@ -16671,7 +16672,7 @@ Hub.TouchButtons.AimToggleControl = Tabs.Aim:Toggle({
 	end
 	})
 
-Tabs.Aim:Slider({
+Tabs.Aim:CreateSlider({
 	name = "Prediction Strength",
 	flag = "Aim_Prediction_Strength",
 range = { 1, 15 },
@@ -16683,7 +16684,7 @@ range = { 1, 15 },
 	end
 	})
 
-Tabs.Aim:Dropdown({
+Tabs.Aim:CreateDropdown({
 	name = "Aim Style",
 	flag = "Aim_Style",
 	options = { "Aimlock", "Silent Aim" },
@@ -16703,7 +16704,7 @@ Tabs.Aim:Dropdown({
 	end
 	})
 
-Tabs.Aim:Keybind({
+Tabs.Aim:CreateKeybind({
 	name = "Aimlock Keybind",
 	flag = "Aim_Keybind",
 	value = "Q",
@@ -16712,7 +16713,7 @@ Tabs.Aim:Keybind({
 	end
 	})
 
-Tabs.Aim:Toggle({
+Tabs.Aim:CreateToggle({
 	name = "Aimlock Button",
 	flag = "Aim_Button",
 	value = false,
@@ -16721,7 +16722,7 @@ Tabs.Aim:Toggle({
 	end
 	})
 
-Tabs.Aim:Dropdown({
+Tabs.Aim:CreateDropdown({
 	name = "Aimlock Button Size",
 	flag = "Aim_ButtonSize",
 	options = { "Small", "Medium", "Large" },
@@ -16734,7 +16735,7 @@ Tabs.Aim:Dropdown({
 	end
 	})
 
-Tabs.Aim:Dropdown({
+Tabs.Aim:CreateDropdown({
 	name = "Aimlock Button Shape",
 	flag = "Aim_ButtonShape",
 	options = { "Square", "Rectangle" },
@@ -16746,7 +16747,7 @@ Tabs.Aim:Dropdown({
 	end
 	})
 
-Tabs.Aim:ColorPicker({
+Tabs.Aim:CreateColorPicker({
 	name = "Aimlock Icon Color",
 	flag = "Aim_ButtonColor",
 	value = Hub.AimlockButtonState.outlineColor or Hub.TouchButtons.Theme.accentColor,
@@ -16756,7 +16757,7 @@ Tabs.Aim:ColorPicker({
 	end
 	})
 
-Tabs.Aim:Toggle({
+Tabs.Aim:CreateToggle({
 	name = "Aimlock Button Draggable",
 	flag = "Aim_ButtonDraggable",
 	value = Hub.AimlockButtonState.draggable,
@@ -16765,7 +16766,7 @@ Tabs.Aim:Toggle({
 	end
 	})
 
-Tabs.Aim:Slider({
+Tabs.Aim:CreateSlider({
 	name = "FOV Size",
 	flag = "Aim_FOVSize",
 range = { 50, 400 },
@@ -16776,7 +16777,7 @@ range = { 50, 400 },
 	end
 	})
 
-Tabs.Aim:Dropdown({
+Tabs.Aim:CreateDropdown({
 	name = "Aimlock Part",
 	flag = "Aim_AimlockPart",
 	options = { "Head", "HumanoidRootPart", "Torso" },
@@ -16788,7 +16789,7 @@ Tabs.Aim:Dropdown({
 	end
 	})
 
-Tabs.Aim:Toggle({
+Tabs.Aim:CreateToggle({
 	name = "Hide FOV",
 	flag = "Aim_HideFOV",
 	callback = function(hideFOV)
@@ -16796,7 +16797,7 @@ Tabs.Aim:Toggle({
 	end
 	})
 
-Tabs.Aim:Toggle({
+Tabs.Aim:CreateToggle({
 	name = "Only Aim While Sheriff",
 	flag = "Aim_OnlyWhileSheriff",
 	callback = function(arg)
@@ -16804,7 +16805,7 @@ Tabs.Aim:Toggle({
 	end
 	})
 
-Tabs.Aim:Toggle({
+Tabs.Aim:CreateToggle({
 	name = "Ignore Walls",
 	flag = "Aim_IgnoreWalls",
 	callback = function(ignoreWalls)
@@ -16818,7 +16819,7 @@ Tabs.Combat:CreateSection({
  name = "Sheriff"
 	})
 
-Hub.TouchButtons.AutoShootToggleControl = tbl2.Sheriff:Toggle({
+Hub.TouchButtons.AutoShootToggleControl = tbl2.Sheriff:CreateToggle({
 	name = "Auto Shoot Button",
 	flag = "Sheriff_AutoShootButton",
 	description = "You need a GUN for this",
@@ -16828,7 +16829,7 @@ Hub.TouchButtons.AutoShootToggleControl = tbl2.Sheriff:Toggle({
 	end
 	})
 
-tbl2.Sheriff:Dropdown({
+tbl2.Sheriff:CreateDropdown({
 	name = "Auto Shoot Mode",
 	flag = "Sheriff_AutoShootMode",
 	options = { "Normal", "Behind Walls" },
@@ -16840,7 +16841,7 @@ tbl2.Sheriff:Dropdown({
 	end
 	})
 
-tbl2.Sheriff:Dropdown({
+tbl2.Sheriff:CreateDropdown({
 	name = "Auto Shoot Part",
 	flag = "Sheriff_AutoShootPart",
 	options = { "UpperTorso", "HumanoidRootPart", "Head", "Torso" },
@@ -16852,7 +16853,7 @@ tbl2.Sheriff:Dropdown({
 	end
 	})
 
-tbl2.Sheriff:Dropdown({
+tbl2.Sheriff:CreateDropdown({
 	name = "Shoot Button Size",
 	flag = "Sheriff_ShootButtonSize",
 	options = { "Small", "Medium", "Large" },
@@ -16865,7 +16866,7 @@ tbl2.Sheriff:Dropdown({
 	end
 	})
 
-tbl2.Sheriff:Dropdown({
+tbl2.Sheriff:CreateDropdown({
 	name = "Shoot Button Shape",
 	flag = "Sheriff_ShootButtonShape",
 	options = { "Square", "Rectangle" },
@@ -16877,7 +16878,7 @@ tbl2.Sheriff:Dropdown({
 	end
 	})
 
-tbl2.Sheriff:ColorPicker({
+tbl2.Sheriff:CreateColorPicker({
 	name = "Shoot Icon Color",
 	flag = "Sheriff_ShootButtonColor",
 	value = Hub.AutoShootDragState.outlineColor,
@@ -16887,7 +16888,7 @@ tbl2.Sheriff:ColorPicker({
 	end
 	})
 
-tbl2.Sheriff:Toggle({
+tbl2.Sheriff:CreateToggle({
 	name = "Shoot Button Draggable",
 	flag = "Sheriff_ShootButtonDraggable",
 	value = Hub.AutoShootDragState.draggable == true,
@@ -16896,7 +16897,7 @@ tbl2.Sheriff:Toggle({
 	end
 	})
 
-tbl2.Sheriff:Keybind({
+tbl2.Sheriff:CreateKeybind({
 	name = "Auto Shoot Keybind",
 	flag = "Sheriff_AutoShootKeybind",
 	value = "X",
@@ -16907,7 +16908,7 @@ tbl2.Sheriff:Keybind({
 	end
 	})
 
-Tabs.Movement:Toggle({
+Tabs.Movement:CreateToggle({
 	name = "Invisibility",
 	flag = "General_Invisibility",
 	callback = function(arg)
@@ -16919,7 +16920,7 @@ Tabs.Farm:CreateSection({
  name = "Progression"
 	})
 
-Hub.AutoPrestige.control = Tabs.Farm:Toggle({
+Hub.AutoPrestige.control = Tabs.Farm:CreateToggle({
 	name = "Auto Prestige",
 	flag = "Farm_AutoPrestige",
 	value = false,
@@ -16928,7 +16929,7 @@ Hub.AutoPrestige.control = Tabs.Farm:Toggle({
 	end
 	})
 
-Hub.AutoClaimReward.control = Tabs.Farm:Toggle({
+Hub.AutoClaimReward.control = Tabs.Farm:CreateToggle({
 	name = "Auto Claim Rewards",
 	description = "Automatically claims random candy and item reward popups.",
 	flag = "Farm_AutoClaimRewards",
@@ -16956,7 +16957,7 @@ Role: Unknown]],
 
 Hub.CoinFarm.RefreshStats()
 
-Hub.CoinFarm.toggleControl = Tabs.Farm:Toggle({
+Hub.CoinFarm.toggleControl = Tabs.Farm:CreateToggle({
 	name = "Coin Farm",
 	description = "Automatically server hops and re-executes the script if the user is kicked.",
 	flag = "Farm_CoinFarm",
@@ -16989,7 +16990,7 @@ Hub.CoinFarm.lobbyFarmControl = {
 	end,
 }
 
-Hub.CoinFarm.webhookInput = Tabs.Farm:Input({
+Hub.CoinFarm.webhookInput = Tabs.Farm:CreateInput({
 	name = "Coin Farm Webhook",
 	description = "Press Enter to save. Leave empty and press Enter to clear.",
 	value = Hub.CoinFarm.webhookUrl,
@@ -17026,7 +17027,7 @@ task.defer(function()
 	end))
 end)
 
-Tabs.Farm:Button({
+Tabs.Farm:CreateButton({
 	name = "Test Webhook",
 	icon = "send",
 	callback = function()
@@ -17046,7 +17047,7 @@ Tabs.Farm:Button({
 
 budgetYield()
 
-Hub.CoinFarm.blackScreenControl = Tabs.Farm:Toggle({
+Hub.CoinFarm.blackScreenControl = Tabs.Farm:CreateToggle({
 	name = "Black Screen",
 	flag = "Farm_BlackScreen",
 	value = false,
@@ -17055,7 +17056,7 @@ Hub.CoinFarm.blackScreenControl = Tabs.Farm:Toggle({
 	end
 	})
 
-Hub.CoinFarm.renderingControl = Tabs.Farm:Toggle({
+Hub.CoinFarm.renderingControl = Tabs.Farm:CreateToggle({
 	name = "Disable 3D Rendering",
 	flag = "Farm_Disable3DRendering",
 	value = false,
@@ -17070,7 +17071,7 @@ Hub.CoinFarm.renderingControl = Tabs.Farm:Toggle({
 	end
 	})
 
-Hub.CoinFarm.xpFarmControl = Tabs.Farm:Toggle({
+Hub.CoinFarm.xpFarmControl = Tabs.Farm:CreateToggle({
 	name = "Farm XP While Coin Farming",
 	description = "Keeps Innocent/Hero alive and lets Hero shoot at 10 seconds",
 	flag = "Farm_CoinFarmXP",
@@ -17107,7 +17108,7 @@ Hub.CoinFarm.xpFarmControl = Tabs.Farm:Toggle({
 	end
 	})
 
-Hub.CoinFarm.endRoundControl = Tabs.Farm:Toggle({
+Hub.CoinFarm.endRoundControl = Tabs.Farm:CreateToggle({
 	name = "End Round When Coin Bag Is Full or Died",
 	flag = "Farm_EndRoundOnFullOrDied",
 	value = false,
@@ -17145,7 +17146,7 @@ Hub.CoinFarm.endRoundControl = Tabs.Farm:Toggle({
 	end
 	})
 
-Hub.CoinFarm.endRoundModeControl = Tabs.Farm:Dropdown({
+Hub.CoinFarm.endRoundModeControl = Tabs.Farm:CreateDropdown({
 	name = "End Round Mode",
 	options = { "Normal (shooting)", "Shoot only if Gun Dropped", "Fling Murderer", "Fling All" },
 	value = "Normal (shooting)",
@@ -17155,7 +17156,7 @@ Hub.CoinFarm.endRoundModeControl = Tabs.Farm:Dropdown({
 	flag = "Farm_EndRoundMode"
 	})
 
-Hub.CoinFarm.serverHopControl = Tabs.Farm:Toggle({
+Hub.CoinFarm.serverHopControl = Tabs.Farm:CreateToggle({
 	name = "Server Hop If Low Players",
 	flag = "Farm_ServerHopLowPlayers",
 	value = false,
@@ -17167,7 +17168,7 @@ Hub.CoinFarm.serverHopControl = Tabs.Farm:Toggle({
 	end
 	})
 
-Hub.CoinFarm.serverHopThresholdControl = Tabs.Farm:Slider({
+Hub.CoinFarm.serverHopThresholdControl = Tabs.Farm:CreateSlider({
 	name = "Server Hop Player Threshold",
 	flag = "Farm_ServerHopPlayerThreshold",
 range = { 1, 6 },
@@ -17181,7 +17182,7 @@ range = { 1, 6 },
 	end
 	})
 
-Hub.CoinFarm.serverHopTimerToggle = Tabs.Farm:Toggle({
+Hub.CoinFarm.serverHopTimerToggle = Tabs.Farm:CreateToggle({
 	name = "Server Hop by Timer",
 	flag = "Farm_ServerHopTimerEnabled",
 	value = false,
@@ -17191,7 +17192,7 @@ Hub.CoinFarm.serverHopTimerToggle = Tabs.Farm:Toggle({
 	end
 	})
 
-Hub.CoinFarm.serverHopTimerControl = Tabs.Farm:Slider({
+Hub.CoinFarm.serverHopTimerControl = Tabs.Farm:CreateSlider({
 	name = "Server Hop Timer (Minutes)",
 	flag = "Farm_ServerHopTimerMinutes",
 range = { 10, 30 },
@@ -17203,7 +17204,7 @@ range = { 10, 30 },
 	end
 	})
 
-Hub.CoinFarm.antiBotControl = Tabs.Farm:Toggle({
+Hub.CoinFarm.antiBotControl = Tabs.Farm:CreateToggle({
 	name = "Anti Bot Server Hop",
 	description = "Server hops if suspicious bot server detected",
 	flag = "Farm_AntiBotServerHop",
@@ -17234,7 +17235,7 @@ end
 
 Hub.CoinFarm.UpdateXPFarmLock()
 
-Hub.CoinFarm.speedControl = Tabs.Farm:Slider({
+Hub.CoinFarm.speedControl = Tabs.Farm:CreateSlider({
 	name = "Coin Farm Speed",
 	description = "Movement & Tween speed for collecting coins",
 	flag = "Farm_CoinFarmSpeed",
@@ -17247,7 +17248,7 @@ range = { 10, 60 },
 	end
 	})
 
-Hub.CoinFarm.modeControl = Tabs.Farm:Dropdown({
+Hub.CoinFarm.modeControl = Tabs.Farm:CreateDropdown({
 	name = "Coin Farm Mode",
 	flag = "Farm_CoinFarmMode",
 	options = { "CFrame", "Tween", "Lobby" },
@@ -17279,7 +17280,7 @@ Hub.CoinFarm.modeControl = Tabs.Farm:Dropdown({
 	end
 	})
 
-Hub.CoinFarm.positionControl = Tabs.Farm:Dropdown({
+Hub.CoinFarm.positionControl = Tabs.Farm:CreateDropdown({
 	name = "Coin Farm Position",
 	flag = "Farm_CoinFarmPosition",
 	options = { "Normal", "Under" },
@@ -17298,7 +17299,7 @@ Hub.CoinFarm.positionControl = Tabs.Farm:Dropdown({
 	end
 	})
 
-Hub.CoinFarm.movementModeControl = Tabs.Farm:Dropdown({
+Hub.CoinFarm.movementModeControl = Tabs.Farm:CreateDropdown({
 	name = "Movement Mode",
 	flag = "Farm_MovementMode",
 	options = { "Stop and Go", "Continuous" },
@@ -17314,7 +17315,7 @@ Hub.CoinFarm.movementModeControl = Tabs.Farm:Dropdown({
 	end
 	})
 
-Hub.CoinFarm.targetingMethodControl = Tabs.Farm:Dropdown({
+Hub.CoinFarm.targetingMethodControl = Tabs.Farm:CreateDropdown({
 	name = "Targeting Method",
 	flag = "Farm_TargetingMethod",
 	options = { "Advanced method", "Simple method" },
@@ -17590,7 +17591,7 @@ do
  name = "Event Boxes"
 	})
 
-	eventBox.boxDropdown = Tabs.Farm:Dropdown({
+	eventBox.boxDropdown = Tabs.Farm:CreateDropdown({
 		name = "Box",
 		flag = "Farm_EventBox",
 		options = tbl7,
@@ -17604,7 +17605,7 @@ do
 		end
 	})
 
-	eventBox.currencyDropdown = Tabs.Farm:Dropdown({
+	eventBox.currencyDropdown = Tabs.Farm:CreateDropdown({
 		name = "Box Currency",
 		flag = "Farm_EventBoxCurrency",
 		options = selectedBox,
@@ -17634,14 +17635,14 @@ do
 		fn44(chosenBox, eventBox.selectedCurrency)
 	end)
 
-	Tabs.Farm:Button({
+	Tabs.Farm:CreateButton({
 		name = "Buy Box",
 		callback = function()
 			task.spawn(fn45, false)
 		end
 	})
 
-	eventBox.autoBuyControl = Tabs.Farm:Toggle({
+	eventBox.autoBuyControl = Tabs.Farm:CreateToggle({
 		name = "Auto Buy Boxes",
 		flag = "Farm_AutoBuyBoxes",
 		value = false,
@@ -17679,7 +17680,7 @@ end
 
 budgetYield()
 
-Tabs.LocalPlayer:Slider({
+Tabs.LocalPlayer:CreateSlider({
 	name = "Field of View",
 	flag = "LocalPlayer_FieldOfView",
 range = { 40, 120 },
@@ -17688,7 +17689,7 @@ range = { 40, 120 },
 	callback = fn38
 	})
 
-Tabs.LocalPlayer:Slider({
+Tabs.LocalPlayer:CreateSlider({
 	name = "WalkSpeed",
 	flag = "LocalPlayer_WalkSpeed",
 range = { 16, 500 },
@@ -17703,7 +17704,7 @@ range = { 16, 500 },
 	end
 	})
 
-Tabs.LocalPlayer:Toggle({
+Tabs.LocalPlayer:CreateToggle({
 	name = "Speed Glitch (Jumping)",
 	flag = "LocalPlayer_SpeedGlitch",
 	value = false,
@@ -17712,7 +17713,7 @@ Tabs.LocalPlayer:Toggle({
 	end
 	})
 
-Tabs.LocalPlayer:Slider({
+Tabs.LocalPlayer:CreateSlider({
 	name = "Speed Glitch Power",
 	flag = "LocalPlayer_SpeedGlitchPower",
 range = { 1, 5 },
@@ -17728,7 +17729,7 @@ trackConn(workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(function()
 	task.defer(fn38, Hub.PlayerFOV)
 end))
 
-Hub.TouchButtons.NoclipToggleControl = Tabs.LocalPlayer:Toggle({
+Hub.TouchButtons.NoclipToggleControl = Tabs.LocalPlayer:CreateToggle({
 	name = "Noclip",
 	flag = "LocalPlayer_Noclip",
 	callback = function(arg)
@@ -17736,7 +17737,7 @@ Hub.TouchButtons.NoclipToggleControl = Tabs.LocalPlayer:Toggle({
 	end
 	})
 
-Tabs.LocalPlayer:Keybind({
+Tabs.LocalPlayer:CreateKeybind({
 	name = "Noclip Keybind",
 	flag = "LocalPlayer_NoclipKeybind",
 	value = "N",
@@ -17745,7 +17746,7 @@ Tabs.LocalPlayer:Keybind({
 	end
 	})
 
-Tabs.LocalPlayer:Toggle({
+Tabs.LocalPlayer:CreateToggle({
 	name = "Noclip Button",
 	flag = "LocalPlayer_NoclipButton",
 	value = false,
@@ -17754,7 +17755,7 @@ Tabs.LocalPlayer:Toggle({
 	end
 	})
 
-Tabs.LocalPlayer:Dropdown({
+Tabs.LocalPlayer:CreateDropdown({
 	name = "Noclip Button Size",
 	flag = "LocalPlayer_NoclipButtonSize",
 	options = { "Small", "Medium", "Large" },
@@ -17767,7 +17768,7 @@ Tabs.LocalPlayer:Dropdown({
 	end
 	})
 
-Tabs.LocalPlayer:Dropdown({
+Tabs.LocalPlayer:CreateDropdown({
 	name = "Noclip Button Shape",
 	flag = "LocalPlayer_NoclipButtonShape",
 	options = { "Square", "Rectangle" },
@@ -17778,7 +17779,7 @@ Tabs.LocalPlayer:Dropdown({
 	end
 	})
 
-Tabs.LocalPlayer:ColorPicker({
+Tabs.LocalPlayer:CreateColorPicker({
 	name = "Noclip Icon Color",
 	flag = "LocalPlayer_NoclipButtonColor",
 	value = Hub.NoclipButtonState.outlineColor or Hub.TouchButtons.Theme.accentColor,
@@ -17788,7 +17789,7 @@ Tabs.LocalPlayer:ColorPicker({
 	end
 	})
 
-Tabs.LocalPlayer:Toggle({
+Tabs.LocalPlayer:CreateToggle({
 	name = "Noclip Button Draggable",
 	flag = "LocalPlayer_NoclipButtonDraggable",
 	value = Hub.NoclipButtonState.draggable,
@@ -17797,7 +17798,7 @@ Tabs.LocalPlayer:Toggle({
 	end
 	})
 
-Hub.AntiFlingToggleControl = Tabs.Player:Toggle({
+Hub.AntiFlingToggleControl = Tabs.Player:CreateToggle({
 	name = "Anti Fling",
 	flag = "General_AntiFling",
 	value = false,
@@ -17840,7 +17841,7 @@ Hub.SetCoinFarmAntiFling = function(arg)
 	end
 end
 
-Hub.TouchButtons.FlyToggleControl = Tabs.LocalPlayer:Toggle({
+Hub.TouchButtons.FlyToggleControl = Tabs.LocalPlayer:CreateToggle({
 	name = "Fly",
 	flag = "LocalPlayer_Fly",
 	callback = function(arg)
@@ -17848,7 +17849,7 @@ Hub.TouchButtons.FlyToggleControl = Tabs.LocalPlayer:Toggle({
 	end
 	})
 
-Tabs.LocalPlayer:Keybind({
+Tabs.LocalPlayer:CreateKeybind({
 	name = "Fly Keybind",
 	flag = "LocalPlayer_FlyKeybind",
 	value = "F",
@@ -17857,7 +17858,7 @@ Tabs.LocalPlayer:Keybind({
 	end
 	})
 
-Tabs.LocalPlayer:Toggle({
+Tabs.LocalPlayer:CreateToggle({
 	name = "Fly Button",
 	flag = "LocalPlayer_FlyButton",
 	value = false,
@@ -17866,7 +17867,7 @@ Tabs.LocalPlayer:Toggle({
 	end
 	})
 
-Tabs.LocalPlayer:Dropdown({
+Tabs.LocalPlayer:CreateDropdown({
 	name = "Fly Button Size",
 	flag = "LocalPlayer_FlyButtonSize",
 	options = { "Small", "Medium", "Large" },
@@ -17879,7 +17880,7 @@ Tabs.LocalPlayer:Dropdown({
 	end
 	})
 
-Tabs.LocalPlayer:Dropdown({
+Tabs.LocalPlayer:CreateDropdown({
 	name = "Fly Button Shape",
 	flag = "LocalPlayer_FlyButtonShape",
 	options = { "Square", "Rectangle" },
@@ -17890,7 +17891,7 @@ Tabs.LocalPlayer:Dropdown({
 	end
 	})
 
-Tabs.LocalPlayer:ColorPicker({
+Tabs.LocalPlayer:CreateColorPicker({
 	name = "Fly Icon Color",
 	flag = "LocalPlayer_FlyButtonColor",
 	value = Hub.FlyButtonState.outlineColor or Hub.TouchButtons.Theme.accentColor,
@@ -17900,7 +17901,7 @@ Tabs.LocalPlayer:ColorPicker({
 	end
 	})
 
-Tabs.LocalPlayer:Toggle({
+Tabs.LocalPlayer:CreateToggle({
 	name = "Fly Button Draggable",
 	flag = "LocalPlayer_FlyButtonDraggable",
 	value = Hub.FlyButtonState.draggable,
@@ -17910,7 +17911,7 @@ Tabs.LocalPlayer:Toggle({
 	})
 
 
-Tabs.LocalPlayer:Toggle({
+Tabs.LocalPlayer:CreateToggle({
 	name = "Invisibility Button",
 	flag = "LocalPlayer_InvisibilityButton",
 	value = false,
@@ -17919,7 +17920,7 @@ Tabs.LocalPlayer:Toggle({
 	end
 	})
 
-Tabs.LocalPlayer:Dropdown({
+Tabs.LocalPlayer:CreateDropdown({
 	name = "Invisibility Button Size",
 	flag = "LocalPlayer_InvisibilityButtonSize",
 	options = { "Small", "Medium", "Large" },
@@ -17932,7 +17933,7 @@ Tabs.LocalPlayer:Dropdown({
 	end
 	})
 
-Tabs.LocalPlayer:Dropdown({
+Tabs.LocalPlayer:CreateDropdown({
 	name = "Invisibility Button Shape",
 	flag = "LocalPlayer_InvisibilityButtonShape",
 	options = { "Square", "Rectangle" },
@@ -17943,7 +17944,7 @@ Tabs.LocalPlayer:Dropdown({
 	end
 	})
 
-Tabs.LocalPlayer:ColorPicker({
+Tabs.LocalPlayer:CreateColorPicker({
 	name = "Invisibility Icon Color",
 	flag = "LocalPlayer_InvisibilityButtonColor",
 	value = Hub.InvisibilityButtonState.outlineColor or Hub.TouchButtons.Theme.accentColor,
@@ -17953,7 +17954,7 @@ Tabs.LocalPlayer:ColorPicker({
 	end
 	})
 
-Tabs.LocalPlayer:Toggle({
+Tabs.LocalPlayer:CreateToggle({
 	name = "Invisibility Button Draggable",
 	flag = "LocalPlayer_InvisibilityButtonDraggable",
 	value = Hub.InvisibilityButtonState.draggable,
@@ -17962,7 +17963,7 @@ Tabs.LocalPlayer:Toggle({
 	end
 	})
 
-Tabs.LocalPlayer:Slider({
+Tabs.LocalPlayer:CreateSlider({
 	name = "Fly Speed",
 	flag = "LocalPlayer_FlySpeed",
 range = { 50, 100 },
@@ -17973,7 +17974,7 @@ range = { 50, 100 },
 	end
 	})
 
-Tabs.LocalPlayer:Toggle({
+Tabs.LocalPlayer:CreateToggle({
 	name = "Infinite Jump",
 	flag = "LocalPlayer_InfiniteJump",
 	value = false,
@@ -17982,7 +17983,7 @@ Tabs.LocalPlayer:Toggle({
 	end
 	})
 
-Tabs.LocalPlayer:Slider({
+Tabs.LocalPlayer:CreateSlider({
 	name = "Jump Power",
 	flag = "LocalPlayer_JumpPower",
 range = { 1, 5 },
@@ -18033,7 +18034,7 @@ do
 		end
 	end
 
-	Tabs.LocalPlayer:Button({
+	Tabs.LocalPlayer:CreateButton({
 		name = "Jerk",
 		callback = function()
 			cleanupJerk()
@@ -19609,59 +19610,59 @@ do
 
 	budgetYield()
 
-	Tabs.Teleports:Button({
+	Tabs.Teleports:CreateButton({
 		name = "TP to Murderer",
 		callback = function()
 			fn39("Murderer")
 		end
 	})
 
-	Tabs.Teleports:Button({
+	Tabs.Teleports:CreateButton({
 		name = "TP to Sheriff",
 		callback = function()
 			fn39("Sheriff")
 		end
 	})
 
-	Tabs.Teleports:Button({
+	Tabs.Teleports:CreateButton({
 		name = "TP to Gun",
 		callback = function()
 			fn39("Gun")
 		end
 	})
 
-	Tabs.Teleports:Button({
+	Tabs.Teleports:CreateButton({
 		name = "TP to Safezone",
 		callback = function()
 			fn23()
 		end
 	})
 
-	Tabs.Teleports:Button({
+	Tabs.Teleports:CreateButton({
 		name = "TP to Lobby",
 		callback = function()
 			fn43()
 		end
 	})
 
-	Tabs.Teleports:Button({
+	Tabs.Teleports:CreateButton({
 		name = "TP to Game Arena",
 		callback = function()
 			fn44()
 		end
 	})
 
-	Tabs.Teleports:Button({
+	Tabs.Teleports:CreateButton({
 		name = "TP to Voting Board",
 		callback = function()
 			teleportToVotingBoard()
 		end
 	})
 
-	Tabs.Teleports:Divider()
+	Tabs.Teleports:CreateDivider()
 	budgetYield()
 
-	Hub.AutoMapVote.control = Tabs.Teleports:Toggle({
+	Hub.AutoMapVote.control = Tabs.Teleports:CreateToggle({
 		name = "Auto Map Vote",
 		flag = "Teleports_AutoMapVote",
 		value = false,
@@ -19680,7 +19681,7 @@ do
 		end
 	})
 
-	Hub.AutoMapVote.boardControl = Tabs.Teleports:Dropdown({
+	Hub.AutoMapVote.boardControl = Tabs.Teleports:CreateDropdown({
 		name = "Voting Board",
 		flag = "Teleports_VotingBoard",
 		options = { "Board 1", "Board 2", "Board 3" },
@@ -19690,7 +19691,7 @@ do
 		end
 	})
 
-	Tabs.Teleports:Divider()
+	Tabs.Teleports:CreateDivider()
 
 	local function fn54()
 		local v12 = fn46()
@@ -19700,7 +19701,7 @@ do
 		return v12
 	end
 
-	v9 = Tabs.Teleports:Dropdown({
+	v9 = Tabs.Teleports:CreateDropdown({
 		name = "TP to Player",
 		options = fn54(),
 		value = nil,
@@ -19717,7 +19718,7 @@ do
 		end
 	})
 
-	Tabs.Teleports:Button({
+	Tabs.Teleports:CreateButton({
 		name = "Refresh Player List",
 		callback = function()
 			fn48()
@@ -19947,7 +19948,7 @@ do
  name = "Murderer"
 	})
 
-	tbl2.Murderer:Button({
+	tbl2.Murderer:CreateButton({
 		name = "Bring + Freeze Sheriff",
 		description = "Automatically unfreezes after 15 seconds",
 		callback = function()
@@ -19955,7 +19956,7 @@ do
 		end
 	})
 
-	Tabs.Player:Toggle({
+	Tabs.Player:CreateToggle({
 		name = "Spinbot",
 		flag = "Misc_Spinbot",
 		value = false,
@@ -19964,7 +19965,7 @@ do
 		end
 	})
 
-	Tabs.Player:Slider({
+	Tabs.Player:CreateSlider({
 		name = "Spin Speed",
 		flag = "Misc_SpinbotSpeed",
 range = { 1, 3 },
@@ -19975,7 +19976,7 @@ range = { 1, 3 },
 		end
 	})
 
-	tbl2.Murderer:Toggle({
+	tbl2.Murderer:CreateToggle({
 		name = "Hitbox Expander",
 		description = "Works during knife stabs",
 		flag = "Misc_HitboxExpander",
@@ -19985,7 +19986,7 @@ range = { 1, 3 },
 		end
 	})
 
-	tbl2.Murderer:Slider({
+	tbl2.Murderer:CreateSlider({
 		name = "Hitbox Size",
 		flag = "Misc_HitboxSize",
 range = { 2, 50 },
@@ -20000,7 +20001,7 @@ range = { 2, 50 },
 		end
 	})
 
-	tbl2.Murderer:Toggle({
+	tbl2.Murderer:CreateToggle({
 		name = "Show Hitboxes",
 		flag = "Misc_ShowHitboxes",
 		value = false,
@@ -20013,7 +20014,7 @@ range = { 2, 50 },
 		end
 	})
 
-	tbl2.General:Toggle({
+	tbl2.General:CreateToggle({
 		name = "Avoid Murderer",
 		flag = "General_AvoidMurderer",
 		value = false,
@@ -20096,7 +20097,7 @@ range = { 2, 50 },
 		end,
 	})
 
-	tbl2.General:Slider({
+	tbl2.General:CreateSlider({
 		name = "Avoid Murderer Distance",
 		flag = "General_AvoidMurdererDistance",
 range = { 10, 150 },
@@ -20107,7 +20108,7 @@ range = { 10, 150 },
 		end
 	})
 
-	Hub.ShowTimerControl = Tabs.Misc:Toggle({
+	Hub.ShowTimerControl = Tabs.Misc:CreateToggle({
 		name = "Show Timer",
 		flag = "Misc_ShowTimer",
 		value = false,
@@ -20155,7 +20156,7 @@ range = { 10, 150 },
 		end
 	end
 
-	tbl2.General:Toggle({
+	tbl2.General:CreateToggle({
 		name = "Mobile Quick Menu",
 		description = "One compact button for Shoot, Throw, Get Gun, Bomb Jump, XRay, Aimlock and Wall Glitch.",
 		flag = "General_MobileQuickMenu",
@@ -20165,7 +20166,7 @@ range = { 10, 150 },
 		end
 	})
 
-	tbl2.General:Toggle({
+	tbl2.General:CreateToggle({
 		name = "Get Gun Button",
 		flag = "General_GetGunButton",
 		value = false,
@@ -20174,7 +20175,7 @@ range = { 10, 150 },
 		end
 	})
 
-	tbl2.General:Dropdown({
+	tbl2.General:CreateDropdown({
 		name = "Get Gun Button Size",
 		flag = "General_GetGunButtonSize",
 		options = { "Small", "Medium", "Large" },
@@ -20187,7 +20188,7 @@ range = { 10, 150 },
 		end
 	})
 
-	tbl2.General:Dropdown({
+	tbl2.General:CreateDropdown({
 		name = "Get Gun Button Shape",
 		flag = "General_GetGunButtonShape",
 		options = { "Square", "Rectangle" },
@@ -20199,7 +20200,7 @@ range = { 10, 150 },
 		end
 	})
 
-	tbl2.General:ColorPicker({
+	tbl2.General:CreateColorPicker({
 		name = "Get Gun Icon Color",
 		flag = "General_GetGunButtonColor",
 		value = Hub.GetGunButtonState.outlineColor or Hub.TouchButtons.Theme.accentColor,
@@ -20210,7 +20211,7 @@ range = { 10, 150 },
 	})
 	budgetYield()
 
-	tbl2.General:Toggle({
+	tbl2.General:CreateToggle({
 		name = "Get Gun Button Draggable",
 		flag = "General_GetGunButtonDraggable",
 		value = Hub.GetGunButtonState.draggable,
@@ -20219,7 +20220,7 @@ range = { 10, 150 },
 		end
 	})
 
-	tbl2.General:Keybind({
+	tbl2.General:CreateKeybind({
 		name = "Get Gun Keybind",
 		flag = "General_GetGunKeybind",
 		value = "J",
@@ -20230,7 +20231,7 @@ range = { 10, 150 },
 		end
 	})
 
-	tbl2.General:Toggle({
+	tbl2.General:CreateToggle({
 		name = "Bomb Jump Button",
 		description = "Jump and click Bomb Jump while you're in mid-air.",
 		flag = "General_BombJumpButton",
@@ -20240,7 +20241,7 @@ range = { 10, 150 },
 		end
 	})
 
-	tbl2.General:Dropdown({
+	tbl2.General:CreateDropdown({
 		name = "Bomb Jump Button Size",
 		flag = "General_BombJumpButtonSize",
 		options = { "Small", "Medium", "Large" },
@@ -20253,7 +20254,7 @@ range = { 10, 150 },
 		end
 	})
 
-	tbl2.General:Dropdown({
+	tbl2.General:CreateDropdown({
 		name = "Bomb Jump Button Shape",
 		flag = "General_BombJumpButtonShape",
 		options = { "Square", "Rectangle" },
@@ -20265,7 +20266,7 @@ range = { 10, 150 },
 		end
 	})
 
-	tbl2.General:ColorPicker({
+	tbl2.General:CreateColorPicker({
 		name = "Bomb Jump Icon Color",
 		flag = "General_BombJumpButtonColor",
 		value = Hub.BombJumpButtonState.outlineColor or Hub.TouchButtons.Theme.accentColor,
@@ -20275,7 +20276,7 @@ range = { 10, 150 },
 		end
 	})
 
-	tbl2.General:Toggle({
+	tbl2.General:CreateToggle({
 		name = "Bomb Jump Button Draggable",
 		flag = "General_BombJumpButtonDraggable",
 		value = Hub.BombJumpButtonState.draggable,
@@ -20284,7 +20285,7 @@ range = { 10, 150 },
 		end
 	})
 
-	tbl2.General:Keybind({
+	tbl2.General:CreateKeybind({
 		name = "Bomb Jump Keybind",
 		flag = "General_BombJumpKeybind",
 		value = "B",
@@ -20303,7 +20304,7 @@ range = { 10, 150 },
 		return v12
 	end
 
-	v10 = tbl2.General:Dropdown({
+	v10 = tbl2.General:CreateDropdown({
 		name = "Fling Target",
 		options = fn56(),
 		value = nil,
@@ -20324,7 +20325,7 @@ range = { 10, 150 },
 	})
 end
 
-tbl2.General:Button({
+tbl2.General:CreateButton({
 	name = "Fling Sheriff",
 	callback = function()
 		local Sheriff = fn29("Sheriff")
@@ -20339,7 +20340,7 @@ tbl2.General:Button({
 	end
 	})
 
-tbl2.General:Button({
+tbl2.General:CreateButton({
 	name = "Fling Murderer",
 	callback = function()
 		local Murderer = fn29("Murderer")
@@ -20354,7 +20355,7 @@ tbl2.General:Button({
 	end
 	})
 
-tbl2.General:Button({
+tbl2.General:CreateButton({
 	name = "Fling All Players",
 	callback = function()
 		if Hub.FlingActive or Hub.FlingAllRunning then
@@ -20397,7 +20398,7 @@ tbl2.General:Button({
 	end
 	})
 
-tbl2.General:Toggle({
+tbl2.General:CreateToggle({
 	name = "Anti Lag",
 	flag = "General_FPSBoost",
 	value = false,
@@ -20406,9 +20407,9 @@ tbl2.General:Toggle({
 	end
 	})
 
-tbl2.General:Divider()
+tbl2.General:CreateDivider()
 
-tbl2.Murderer:Button({
+tbl2.Murderer:CreateButton({
 	name = "Knife Aura",
 	callback = function()
 		if fn28(localPlayer) ~= "Murderer" then
@@ -20488,7 +20489,7 @@ tbl2.Murderer:Button({
 	end
 	})
 
-Hub.TouchButtons.ThrowKnifeToggleControl = tbl2.Murderer:Toggle({
+Hub.TouchButtons.ThrowKnifeToggleControl = tbl2.Murderer:CreateToggle({
 	name = "Throw Knife Button",
 	flag = "Murderer_ThrowKnifeButton",
 	value = Hub.ThrowKnifeButtonState.enabled,
@@ -20497,7 +20498,7 @@ Hub.TouchButtons.ThrowKnifeToggleControl = tbl2.Murderer:Toggle({
 	end
 	})
 
-tbl2.Murderer:Dropdown({
+tbl2.Murderer:CreateDropdown({
 	name = "Throw Knife Mode",
 	flag = "Murderer_ThrowKnifeMode",
 	options = { "Normal", "Behind Walls" },
@@ -20509,7 +20510,7 @@ tbl2.Murderer:Dropdown({
 	end
 	})
 
-tbl2.Murderer:Dropdown({
+tbl2.Murderer:CreateDropdown({
 	name = "Throw Knife Button Size",
 	flag = "Murderer_ThrowKnifeButtonSize",
 	options = { "Small", "Medium", "Large" },
@@ -20522,7 +20523,7 @@ tbl2.Murderer:Dropdown({
 	end
 	})
 
-tbl2.Murderer:Dropdown({
+tbl2.Murderer:CreateDropdown({
 	name = "Throw Knife Button Shape",
 	flag = "Murderer_ThrowKnifeButtonShape",
 	options = { "Square", "Rectangle" },
@@ -20534,7 +20535,7 @@ tbl2.Murderer:Dropdown({
 	end
 	})
 
-tbl2.Murderer:ColorPicker({
+tbl2.Murderer:CreateColorPicker({
 	name = "Throw Knife Icon Color",
 	flag = "Murderer_ThrowKnifeButtonColor",
 	value = Hub.ThrowKnifeButtonState.outlineColor,
@@ -20544,7 +20545,7 @@ tbl2.Murderer:ColorPicker({
 	end
 	})
 
-tbl2.Murderer:Toggle({
+tbl2.Murderer:CreateToggle({
 	name = "Throw Knife Button Draggable",
 	flag = "Murderer_ThrowKnifeButtonDraggable",
 	value = Hub.ThrowKnifeButtonState.draggable,
@@ -20553,7 +20554,7 @@ tbl2.Murderer:Toggle({
 	end
 	})
 
-tbl2.Murderer:Keybind({
+tbl2.Murderer:CreateKeybind({
 	name = "Throw Knife Keybind",
 	flag = "Murderer_ThrowKnifeKeybind",
 	value = "Z",
@@ -20564,7 +20565,7 @@ tbl2.Murderer:Keybind({
 	end
 	})
 
-tbl2.Murderer:Divider()
+tbl2.Murderer:CreateDivider()
 Hub.ApplyAutoLoadConfig = nil
 
 local function fn39()
@@ -20572,7 +20573,7 @@ local function fn39()
  name = "Mobile Button Style"
 	})
 
-	Tabs.Settings:ColorPicker({
+	Tabs.Settings:CreateColorPicker({
 		name = "Mobile Button Icon Color",
 		description = "Changes the icon, divider and outer outline color of every action button.",
 		flag = "Settings_MobileButtonAccent",
@@ -20582,7 +20583,7 @@ local function fn39()
 		end
 	})
 
-	Tabs.Settings:Divider()
+	Tabs.Settings:CreateDivider()
 
 	local function fn40(arg)
 		if type(arg) ~= "string" then
@@ -20616,7 +20617,7 @@ local function fn39()
  name = "Theme / Background"
 	})
 
-	Tabs.Settings:Dropdown({
+	Tabs.Settings:CreateDropdown({
 		name = "Select Theme",
 		flag = "Settings_Theme",
 		options = tbl7,
@@ -20626,7 +20627,7 @@ local function fn39()
 		end
 	})
 
-	Tabs.Settings:Button({
+	Tabs.Settings:CreateButton({
 		name = "Apply Theme",
 		callback = function()
 			if nowUsingTheme then
@@ -20649,7 +20650,7 @@ local function fn39()
 
 	local main = tbl8.Main
 
-	Tabs.Settings:Dropdown({
+	Tabs.Settings:CreateDropdown({
 		name = "Select Background",
 		flag = "Settings_Background",
 		options = { "No Background", "Main", "Extra", "Extra 1", "Extra 2", "Furina" },
@@ -20663,7 +20664,7 @@ local function fn39()
 		end
 	})
 
-	Tabs.Settings:Input({
+	Tabs.Settings:CreateInput({
 		name = "Background ID / URL",
 		flag = "Settings_CustomBackground",
 		Placeholder = "rbxassetid://1234567890 or https://...",
@@ -20697,7 +20698,7 @@ local function fn39()
  name = "Keybind"
 	})
 
-	Tabs.Settings:Keybind({
+	Tabs.Settings:CreateKeybind({
 		name = "Keybind",
 		flag = "Settings_MenuKeybind",
 		value = "H",
@@ -20706,7 +20707,7 @@ local function fn39()
 		end
 	})
 
-	Tabs.Settings:Divider()
+	Tabs.Settings:CreateDivider()
 	budgetYield()
 
 	Tabs.Settings:CreateSection({
@@ -21393,7 +21394,7 @@ end
 		return false, tostring(result)
 	end
 
-	Tabs.Settings:Input({
+	Tabs.Settings:CreateInput({
 		name = "Config Name",
 		value = "default",
 		Placeholder = "default",
@@ -21402,7 +21403,7 @@ end
 		end
 	})
 
-	v10 = Tabs.Settings:Dropdown({
+	v10 = Tabs.Settings:CreateDropdown({
 		name = "Selected Config",
 		options = fn51(),
 		value = v9,
@@ -21415,7 +21416,7 @@ end
 		end
 	})
 
-	Hub.AutoExecuteControl = Tabs.Settings:Toggle({
+	Hub.AutoExecuteControl = Tabs.Settings:CreateToggle({
 		name = "Auto Execute",
 		flag = "Settings_AutoExecute",
 		value = Hub.AutoExecuteOnTeleport ~= false,
@@ -21424,7 +21425,7 @@ end
 		end
 	})
 
-	Hub.AutoLoadConfigControl = Tabs.Settings:Toggle({
+	Hub.AutoLoadConfigControl = Tabs.Settings:CreateToggle({
 		name = "Auto Load Config",
 		flag = "Settings_AutoLoadConfig",
 		value = flag7,
@@ -21442,7 +21443,7 @@ end
 
 	local autoSaveLoopRunning = false
 	Hub.AutoSaveConfig = false
-	Hub.AutoSaveConfigControl = Tabs.Settings:Toggle({
+	Hub.AutoSaveConfigControl = Tabs.Settings:CreateToggle({
 		name = "Auto Save Config",
 		flag = "Settings_AutoSaveConfig",
 		value = false,
@@ -21484,7 +21485,7 @@ end
 			table.insert(tbl9, v12)
 		end
 
-		v11 = Tabs.Settings:Dropdown({
+		v11 = Tabs.Settings:CreateDropdown({
 			name = "Auto Load Config",
 			options = tbl9,
 			value = str6,
@@ -21526,7 +21527,7 @@ end
 
 	fn68()
 
-	Tabs.Settings:Button({
+	Tabs.Settings:CreateButton({
 		name = "Save Config",
 		callback = function()
 			local v12 = fn41(str)
@@ -21555,7 +21556,7 @@ end
 		end
 	})
 
-	Tabs.Settings:Button({
+	Tabs.Settings:CreateButton({
 		name = "Load Selected Config",
 		callback = function()
 			if not v9 then
@@ -21601,7 +21602,7 @@ end
 		end
 	})
 
-	Tabs.Settings:Button({
+	Tabs.Settings:CreateButton({
 		name = "Delete Selected Config",
 		callback = function()
 			if not v9 then
@@ -21638,7 +21639,7 @@ end
 		end
 	})
 
-	Tabs.Settings:Button({
+	Tabs.Settings:CreateButton({
 		name = "Refresh Config List",
 		callback = function()
 			fn65(v9)
