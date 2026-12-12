@@ -804,12 +804,17 @@ foxnameMM2Runtime.rayfield = Rayfield
 			backgroundImage.Size = UDim2.fromScale(1, 1)
 			backgroundImage.ScaleType = Enum.ScaleType.Crop
 			backgroundImage.ImageTransparency = 0.4
-			local canSetZIndex = pcall(function()
-				backgroundImage.ZIndex = 0
+			local canSetBehindWindow = pcall(function()
+				backgroundImage.ZIndex = math.max((tonumber(Window.main.ZIndex) or 1) - 1, 0)
 			end)
-			if not canSetZIndex then
-				backgroundImage:Destroy()
-				return false
+			if not canSetBehindWindow then
+				local canUseWindowLayer = pcall(function()
+					backgroundImage.ZIndex = tonumber(Window.main.ZIndex) or 1
+				end)
+				if not canUseWindowLayer then
+					backgroundImage:Destroy()
+					return false
+				end
 			end
 			backgroundImage.Parent = Window.main
 
@@ -20675,6 +20680,7 @@ local function fn39()
 		callback = function(arg)
 			if table.find(themeNames, arg) then
 				selectedTheme = arg
+				Window:ChangeTheme(selectedTheme)
 			end
 		end
 	})

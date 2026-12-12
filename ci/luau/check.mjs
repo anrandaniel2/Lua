@@ -69,25 +69,36 @@ const firstBootBlock = source.indexOf('\ndo\n');
 const themeDeclaration = source.indexOf('local themeNames = { "Default", "Rose", "Amethyst", "Cobalt", "Ember", "Frost" }');
 const selectedThemeDeclaration = source.indexOf('local selectedTheme = "Rose"');
 const backgroundHelperDeclaration = source.indexOf('local applyWindowBackground');
+const themeDropdownStart = source.indexOf('name = "Select Theme"');
+const applyThemeButtonStart = source.indexOf('name = "Apply Theme"', themeDropdownStart);
+const themeDropdown = source.slice(themeDropdownStart, applyThemeButtonStart);
 if (firstBootBlock < 0 || themeDeclaration < 0 || themeDeclaration > firstBootBlock
   || selectedThemeDeclaration < 0 || selectedThemeDeclaration > firstBootBlock
   || backgroundHelperDeclaration < 0 || backgroundHelperDeclaration > firstBootBlock
-  || !/options\s*=\s*themeNames/.test(source)
-  || !/value\s*=\s*selectedTheme/.test(source)
-  || !/table\.find\(themeNames, arg\)/.test(source)
-  || /pairs\(themeNames\)|MM2Theme|Window:ChangeTheme\(MM2Theme\)|Window:SetBackgroundImage/.test(source)
-  || !/Window:ChangeTheme\(selectedTheme\)/.test(source)) {
-  throw new Error('Theme/background state must be declared outside the boot block and apply the selected Gen 2 theme.');
+  || themeDropdownStart < 0 || applyThemeButtonStart < 0
+  || !/options\s*=\s*themeNames/.test(themeDropdown)
+  || !/value\s*=\s*selectedTheme/.test(themeDropdown)
+  || !/table\.find\(themeNames, arg\)/.test(themeDropdown)
+  || !/Window:ChangeTheme\(selectedTheme\)/.test(themeDropdown)
+  || /pairs\(themeNames\)|MM2Theme|Window:ChangeTheme\(MM2Theme\)|Window:SetBackgroundImage/.test(source)) {
+  throw new Error('Theme/background state must use built-in theme names and apply selections through Gen 2.');
 }
 if (/\bicon\s*=\s*"(?!rbxasset(?:id|):|rbxthumb:)[^"]+"/.test(source)) {
   throw new Error('Rayfield Gen 2 image icons must use an asset ID, not an unsupported Lucide name string.');
 }
+const backgroundHelperImplementation = source.indexOf('applyWindowBackground = function(imageId)');
+const backgroundHelperEnd = source.indexOf('Window:CreateTag', backgroundHelperImplementation);
+const backgroundHelper = source.slice(backgroundHelperImplementation, backgroundHelperEnd);
 const backgroundDropdownStart = source.indexOf('name = "Select Background"');
 const customBackgroundStart = source.indexOf('name = "Background ID / URL"');
 const keybindSectionStart = source.indexOf('name = "Keybind"', customBackgroundStart);
 const backgroundDropdown = source.slice(backgroundDropdownStart, customBackgroundStart);
 const customBackground = source.slice(customBackgroundStart, keybindSectionStart);
-if (backgroundDropdownStart < 0 || customBackgroundStart < 0 || keybindSectionStart < 0
+if (backgroundHelperImplementation < 0 || backgroundHelperEnd < 0
+  || !backgroundHelper.includes('Instance.new("ImageLabel")')
+  || !backgroundHelper.includes('windowBackgroundImage.Image = imageId')
+  || !backgroundHelper.includes('backgroundImage.ZIndex = tonumber(Window.main.ZIndex) or 1')
+  || backgroundDropdownStart < 0 || customBackgroundStart < 0 || keybindSectionStart < 0
   || !backgroundDropdown.includes('main = tbl8[arg] or ""')
   || !backgroundDropdown.includes('applyWindowBackground(main)')
   || !customBackground.includes('main = v9')
