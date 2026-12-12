@@ -78,8 +78,11 @@ if (firstBootBlock < 0 || themeDeclaration < 0 || themeDeclaration > firstBootBl
   || themeDropdownStart < 0 || applyThemeButtonStart < 0
   || !/options\s*=\s*themeNames/.test(themeDropdown)
   || !/value\s*=\s*selectedTheme/.test(themeDropdown)
-  || !/table\.find\(themeNames, arg\)/.test(themeDropdown)
+  || !/table\.find\(themeNames, themeName\)/.test(themeDropdown)
   || !/Window:ChangeTheme\(selectedTheme\)/.test(themeDropdown)
+  || !/Tabs\.Settings:CreateSection\(\{\s*name = "Theme and Background"/.test(source)
+  || !/Tabs\.Settings:CreateDropdown\(\{\s*name = "Select Theme"/.test(source)
+  || !/Tabs\.Misc:CreateButton\(\{[\s\S]*?name = "Theme and Background Settings"[\s\S]*?Window\.rfSettings:Select\(\)/.test(source)
   || /pairs\(themeNames\)|MM2Theme|Window:ChangeTheme\(MM2Theme\)|Window:SetBackgroundImage/.test(source)) {
   throw new Error('Theme/background state must use built-in theme names and apply selections through Gen 2.');
 }
@@ -91,20 +94,25 @@ const backgroundHelperEnd = source.indexOf('Window:CreateTag', backgroundHelperI
 const backgroundHelper = source.slice(backgroundHelperImplementation, backgroundHelperEnd);
 const backgroundDropdownStart = source.indexOf('name = "Select Background"');
 const customBackgroundStart = source.indexOf('name = "Background ID / URL"');
+const miscSettingsButtonStart = source.indexOf('name = "Theme and Background Settings"');
 const keybindSectionStart = source.indexOf('name = "Keybind"', customBackgroundStart);
 const backgroundDropdown = source.slice(backgroundDropdownStart, customBackgroundStart);
 const customBackground = source.slice(customBackgroundStart, keybindSectionStart);
+const themeSettingsBuildCall = source.indexOf('buildThemeBackgroundSettings()');
+const tabsInitialization = source.indexOf('Tabs = fn20()');
 if (backgroundHelperImplementation < 0 || backgroundHelperEnd < 0
   || !backgroundHelper.includes('Instance.new("ImageLabel")')
   || !backgroundHelper.includes('windowBackgroundImage.Image = imageId')
   || !backgroundHelper.includes('backgroundImage.ZIndex = tonumber(Window.main.ZIndex) or 1')
-  || backgroundDropdownStart < 0 || customBackgroundStart < 0 || keybindSectionStart < 0
-  || !backgroundDropdown.includes('main = tbl8[arg] or ""')
-  || !backgroundDropdown.includes('applyWindowBackground(main)')
-  || !customBackground.includes('main = v9')
-  || !customBackground.includes('applyWindowBackground(main)')
+  || backgroundDropdownStart < 0 || customBackgroundStart < 0 || miscSettingsButtonStart < 0 || keybindSectionStart < 0
+  || !backgroundDropdown.includes('background = backgrounds[name] or ""')
+  || !backgroundDropdown.includes('applyWindowBackground(background)')
+  || !customBackground.includes('normalizeBackground(tostring(input or ""))')
+  || !customBackground.includes('applyWindowBackground(background)')
+  || tabsInitialization < 0 || themeSettingsBuildCall < tabsInitialization
+  || !source.includes('Window.rfSettings:Select()')
   || !source.includes('["No Background"] = ""')) {
-  throw new Error('Preset and custom backgrounds must both use the supported ImageLabel helper.');
+  throw new Error('Theme/background pickers must be built in Settings and reachable from the visible shortcut.');
 }
 if (/\bdescription\s*=\s*"[^"]*[&<>][^"]*"/i.test(source)) {
   throw new Error('Descriptions must be plain, RichText-safe copy (avoid raw ampersands or angle brackets).');

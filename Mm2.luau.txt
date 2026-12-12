@@ -949,6 +949,104 @@ foxnameMM2Runtime.rayfield = Rayfield
 	end
 
 	Tabs = fn20()
+
+	local function buildThemeBackgroundSettings()
+		local backgrounds = {
+			["No Background"] = "",
+			Main = "rbxassetid://82503368188240",
+			Extra = "rbxassetid://75141440720375",
+			["Extra 1"] = "rbxassetid://131127340766745",
+			Furina = "rbxassetid://133222171266319",
+			["Extra 2"] = "rbxassetid://103408204293875",
+		}
+
+		local function normalizeBackground(input)
+			if type(input) ~= "string" then
+				return nil
+			end
+			local value = input:match("^%s*(.-)%s*$")
+			if value == "" then
+				return ""
+			end
+			if value:match("^%d+$") then
+				return "rbxassetid://" .. value
+			end
+			if value:match("^rbxassetid://") or value:match("^https?://") then
+				return value
+			end
+			return nil
+		end
+
+		Tabs.Settings:CreateSection({ name = "Theme and Background" })
+		budgetYield()
+		Tabs.Settings:CreateDropdown({
+			name = "Select Theme",
+			flag = "Settings_Theme",
+			options = themeNames,
+			value = selectedTheme,
+			callback = function(themeName)
+				if table.find(themeNames, themeName) then
+					selectedTheme = themeName
+					Window:ChangeTheme(selectedTheme)
+				end
+			end,
+		})
+		budgetYield()
+		Tabs.Settings:CreateButton({
+			name = "Apply Theme",
+			icon = 129180860773723,
+			callback = function()
+				Window:ChangeTheme(selectedTheme)
+				Window:Notify({ Title = "Theme Applied", Content = "Now using theme: " .. selectedTheme, Duration = 2 })
+			end,
+		})
+		budgetYield()
+
+		local background = backgrounds.Main
+		applyWindowBackground(background)
+		Tabs.Settings:CreateDropdown({
+			name = "Select Background",
+			flag = "Settings_Background",
+			options = { "No Background", "Main", "Extra", "Extra 1", "Extra 2", "Furina" },
+			value = "Main",
+			callback = function(name)
+				background = backgrounds[name] or ""
+				if not applyWindowBackground(background) then
+					Window:Notify({ Title = "Background Image", Content = "Could not apply that background image.", Duration = 3 })
+				end
+			end,
+		})
+		budgetYield()
+		Tabs.Settings:CreateInput({
+			name = "Background ID / URL",
+			flag = "Settings_CustomBackground",
+			Placeholder = "rbxassetid://1234567890 or https://...",
+			callback = function(input)
+				local imageId = normalizeBackground(tostring(input or ""))
+				if imageId == nil then
+					Window:Notify({
+						Title = "Invalid URL",
+						Content = "Use a numeric Roblox asset ID or an https URL",
+						Duration = 2,
+					})
+					return
+				end
+				background = imageId
+				if not applyWindowBackground(background) then
+					Window:Notify({ Title = "Background Image", Content = "Could not apply that background image.", Duration = 3 })
+				end
+			end,
+		})
+	end
+
+	buildThemeBackgroundSettings()
+	Tabs.Misc:CreateButton({
+		name = "Theme and Background Settings",
+		icon = 129180860773723,
+		callback = function()
+			Window.rfSettings:Select()
+		end,
+	})
 	game:GetService("RunService").Heartbeat:Wait()
 
 	local HttpService2 = game:GetService("HttpService")
@@ -20646,105 +20744,6 @@ local function fn39()
 	})
 
 	Tabs.Settings:CreateDivider()
-
-	local function fn40(arg)
-		if type(arg) ~= "string" then
-			return nil
-		end
-		local match = arg:match("^%s*(.-)%s*$")
-		if match == "" then
-			return ""
-		end
-
-		if match:match("^%d+$") then
-			return "rbxassetid://" .. match
-		end
-
-		if match:match("^rbxassetid://") or match:match("^https?://") then
-			return match
-		end
-		return nil
-	end
-
-	budgetYield()
-
-	Tabs.Settings:CreateSection({
-		name = "Theme / Background"
-	})
-
-	Tabs.Settings:CreateDropdown({
-		name = "Select Theme",
-		flag = "Settings_Theme",
-		options = themeNames,
-		value = selectedTheme,
-		callback = function(arg)
-			if table.find(themeNames, arg) then
-				selectedTheme = arg
-				Window:ChangeTheme(selectedTheme)
-			end
-		end
-	})
-
-	Tabs.Settings:CreateButton({
-		name = "Apply Theme",
-		callback = function()
-			if selectedTheme then
-				Window:ChangeTheme(selectedTheme)
-				Window:Notify({ Title = "Theme Applied", Content = "Now using theme: " .. selectedTheme, Duration = 2 })
-			else
-				Window:Notify({ Title = "Error", Content = "No theme selected!", Duration = 2 })
-			end
-		end
-	})
-
-	local tbl8 = {
-		["No Background"] = "",
-		Main = "rbxassetid://82503368188240",
-		Extra = "rbxassetid://75141440720375",
-		["Extra 1"] = "rbxassetid://131127340766745",
-		Furina = "rbxassetid://133222171266319",
-		["Extra 2"] = "rbxassetid://103408204293875",
-	}
-
-	local main = tbl8.Main
-	applyWindowBackground(main)
-
-	Tabs.Settings:CreateDropdown({
-		name = "Select Background",
-		flag = "Settings_Background",
-		options = { "No Background", "Main", "Extra", "Extra 1", "Extra 2", "Furina" },
-		value = "Main",
-		callback = function(arg)
-			main = tbl8[arg] or ""
-			if not applyWindowBackground(main) then
-				Window:Notify({ Title = "Background Image", Content = "Could not apply that background image.", Duration = 3 })
-			end
-		end
-	})
-	Tabs.Settings:CreateInput({
-		name = "Background ID / URL",
-		flag = "Settings_CustomBackground",
-		Placeholder = "rbxassetid://1234567890 or https://...",
-		callback = function(arg)
-			local v9 = fn40(tostring(arg or ""))
-
-			if v9 == nil then
-				Window:Notify({
-					Title = "Invalid URL",
-					Content = "Use a numeric Roblox asset ID or an https URL",
-					Duration = 2,
-				})
-
-				return
-			end
-
-			main = v9
-			if not applyWindowBackground(main) then
-				Window:Notify({ Title = "Background Image", Content = "Could not apply that background image.", Duration = 3 })
-			end
-		end
-	})
-
 	budgetYield()
 
 	Tabs.Settings:CreateSection({
