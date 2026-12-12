@@ -696,6 +696,7 @@ end
 			task.wait(0.15)
 	end
 	end
+	end
 
 	if cached then
 	local chunk = loadSource(cached)
@@ -8490,8 +8491,6 @@ do
 				if not crosshair.iconModule then
 					crosshair.iconModule = Hub.TouchButtons and Hub.TouchButtons.iconModule
 				end
-
-				if not crosshair.iconModule then
 
 				if not crosshair.iconModule then
 					crosshair.iconModule = loadstring(game:HttpGet("https://raw.githubusercontent.com/Footagesus/Icons/main/Main-v2.lua"))()

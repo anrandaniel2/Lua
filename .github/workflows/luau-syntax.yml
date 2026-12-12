@@ -1,0 +1,34 @@
+name: Luau syntax check
+
+on:
+  push:
+    paths:
+      - Mm2.luau.txt
+      - ci/luau/**
+      - .github/workflows/luau-syntax.yml
+  pull_request:
+    paths:
+      - Mm2.luau.txt
+      - ci/luau/**
+      - .github/workflows/luau-syntax.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    name: Compile MM2 script
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ci/luau/package-lock.json
+      - name: Install pinned Luau compiler
+        run: npm ci --prefix ci/luau
+      - name: Compile script to Luau bytecode
+        run: npm test --prefix ci/luau

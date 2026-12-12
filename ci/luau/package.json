@@ -1,0 +1,11 @@
+{
+  "name": "mm2-luau-ci",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node check.mjs"
+  },
+  "devDependencies": {
+    "@luau-rs/luau": "0.739.0"
+  }
+}
