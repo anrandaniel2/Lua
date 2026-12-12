@@ -898,7 +898,7 @@ foxnameMM2Runtime.rayfield = Rayfield
 	})
 	local v11 = Tabs.Discord.elements[#Tabs.Discord.elements]
 	if v11 then
-		if not v11.iconLabel then
+		if not v11.iconLabel and v11.titleRow then
 			local iconLabel = Instance.new("ImageLabel")
 			iconLabel.Name = "Icon"
 			iconLabel.BackgroundTransparency = 1
