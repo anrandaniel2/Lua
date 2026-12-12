@@ -782,11 +782,14 @@ foxnameMM2Runtime.rayfield = Rayfield
 
 	local windowBackgroundImage
 	local windowBackgroundCorner
+	local windowBackgroundGeneration = 0
 	applyWindowBackground = function(imageId)
 		if not Window or not Window.main or not Window.main.Parent then
 			return false
 		end
 
+		windowBackgroundGeneration += 1
+		local generation = windowBackgroundGeneration
 		imageId = tostring(imageId or "")
 		if imageId == "" or imageId == "rbxassetid://0" then
 			if windowBackgroundImage then
@@ -800,22 +803,15 @@ foxnameMM2Runtime.rayfield = Rayfield
 			local backgroundImage = Instance.new("ImageLabel")
 			backgroundImage.Name = "FoxnameWindowBackground"
 			backgroundImage.BackgroundTransparency = 1
+			backgroundImage.BorderSizePixel = 0
 			backgroundImage.Position = UDim2.fromScale(0, 0)
 			backgroundImage.Size = UDim2.fromScale(1, 1)
 			backgroundImage.ScaleType = Enum.ScaleType.Crop
+			backgroundImage.ImageColor3 = Color3.new(1, 1, 1)
 			backgroundImage.ImageTransparency = 0.4
-			local canSetBehindWindow = pcall(function()
-				backgroundImage.ZIndex = math.max((tonumber(Window.main.ZIndex) or 1) - 1, 0)
-			end)
-			if not canSetBehindWindow then
-				local canUseWindowLayer = pcall(function()
-					backgroundImage.ZIndex = tonumber(Window.main.ZIndex) or 1
-				end)
-				if not canUseWindowLayer then
-					backgroundImage:Destroy()
-					return false
-				end
-			end
+			-- Keep the image at the window's base layer, not below the window itself. A zero
+			-- ZIndex can be hidden by the parent Frame under Global ZIndexBehavior.
+			backgroundImage.ZIndex = math.max(tonumber(Window.main.ZIndex) or 1, 1)
 			backgroundImage.Parent = Window.main
 
 			local corner = Instance.new("UICorner")
@@ -847,6 +843,28 @@ foxnameMM2Runtime.rayfield = Rayfield
 		end
 		windowBackgroundImage.Visible = true
 		Window.main.BackgroundTransparency = 1
+
+		local imageToPreload = windowBackgroundImage
+		task.spawn(function()
+			local fetchStatus
+			local preloaded = pcall(function()
+				game:GetService("ContentProvider"):PreloadAsync({ imageToPreload }, function(_, status)
+					fetchStatus = status
+				end)
+			end)
+			if generation ~= windowBackgroundGeneration or imageToPreload ~= windowBackgroundImage then
+				return
+			end
+			if not preloaded or (fetchStatus ~= Enum.AssetFetchStatus.Success and not imageToPreload.IsLoaded) then
+				imageToPreload.Visible = false
+				Window.main.BackgroundTransparency = 0
+				Window:Notify({
+					Title = "Background Image",
+					Content = "Roblox could not load that image. Check that the asset ID is a public image or decal.",
+					Duration = 4,
+				})
+			end
+		end)
 		return true
 	end
 
@@ -881,42 +899,71 @@ foxnameMM2Runtime.rayfield = Rayfield
 	isOwner = false
 
 	local function fn20()
-		-- Use Rayfield's cached icon assets so the sidebar remains populated in secure mode.
+		-- Semantic Lucide assets for each tab. Create blank icon labels first so Gen 2's secure
+		-- image resolver doesn't block these non-bundled assets; assign them after tab construction.
 		local tabIcons = {
-			Discord = 111263549366178,
-			Compatibility = 125626312718314,
-			Visuals = 129180860773723,
-			Crosshair = 100604009889706,
-			Combat = 88479147175134,
-			Misc = 91452555903853,
-			Player = 80387863064905,
-			Farm = 125823673784681,
-			Anims = 88738500661569,
-			Radio = 83277910885129,
-			Teleports = 108115485663409,
+			Discord = 97532166733358, -- messages-square
+			Compatibility = 87354736164608, -- shield-check
+			Visuals = 100033680381365, -- eye
+			Crosshair = 134242818164054, -- crosshair
+			Combat = 81872698913435, -- swords
+			Misc = 112148279212860, -- wrench
+			Player = 136485052187963, -- user-round
+			Farm = 116510979641930, -- coins
+			Anims = 125020872044147, -- person-standing
+			Radio = 85611589536956, -- radio
+			Teleports = 84279202219901, -- map-pin
 		}
 
-		local discordTab = Window:CreateTab({ name = "Discord", icon = tabIcons.Discord })
+		local function setTabIcon(tab, iconId)
+			local iconLabel = tab and tab.topbarItemIcon
+			if not iconLabel then
+				return false
+			end
+
+			iconLabel.Image = "rbxassetid://" .. tostring(iconId)
+			iconLabel.ImageRectSize = Vector2.zero
+			iconLabel.ImageRectOffset = Vector2.zero
+			return true
+		end
+
+		local discordTab = Window:CreateTab({ name = "Discord", icon = "" })
 		budgetYield()
-		local compatTab = Window:CreateTab({ name = "UNC / sUNC", icon = tabIcons.Compatibility })
+		local compatTab = Window:CreateTab({ name = "UNC / sUNC", icon = "" })
 		budgetYield()
-		local visualsTab = Window:CreateTab({ name = "Visuals", icon = tabIcons.Visuals })
+		local visualsTab = Window:CreateTab({ name = "Visuals", icon = "" })
 		budgetYield()
-		local crosshairTab = Window:CreateTab({ name = "Crosshair", icon = tabIcons.Crosshair })
+		local crosshairTab = Window:CreateTab({ name = "Crosshair", icon = "" })
 		budgetYield()
-		local combatTab = Window:CreateTab({ name = "Combat", icon = tabIcons.Combat })
+		local combatTab = Window:CreateTab({ name = "Combat", icon = "" })
 		budgetYield()
-		local miscTab = Window:CreateTab({ name = "Misc", icon = tabIcons.Misc })
+		local miscTab = Window:CreateTab({ name = "Misc", icon = "" })
 		budgetYield()
-		local movementTab = Window:CreateTab({ name = "Player", icon = tabIcons.Player })
+		local movementTab = Window:CreateTab({ name = "Player", icon = "" })
 		budgetYield()
-		local farmTab = Window:CreateTab({ name = "Farm", icon = tabIcons.Farm })
+		local farmTab = Window:CreateTab({ name = "Farm", icon = "" })
 		budgetYield()
-		local animsTab = Window:CreateTab({ name = "Anims", icon = tabIcons.Anims })
+		local animsTab = Window:CreateTab({ name = "Anims", icon = "" })
 		budgetYield()
-		local radioTab = Window:CreateTab({ name = "Radio", icon = tabIcons.Radio })
+		local radioTab = Window:CreateTab({ name = "Radio", icon = "" })
 		budgetYield()
-		local teleportsTab = Window:CreateTab({ name = "Teleports", icon = tabIcons.Teleports })
+		local teleportsTab = Window:CreateTab({ name = "Teleports", icon = "" })
+		local tabIconTargets = {
+			{ discordTab, tabIcons.Discord },
+			{ compatTab, tabIcons.Compatibility },
+			{ visualsTab, tabIcons.Visuals },
+			{ crosshairTab, tabIcons.Crosshair },
+			{ combatTab, tabIcons.Combat },
+			{ miscTab, tabIcons.Misc },
+			{ movementTab, tabIcons.Player },
+			{ farmTab, tabIcons.Farm },
+			{ animsTab, tabIcons.Anims },
+			{ radioTab, tabIcons.Radio },
+			{ teleportsTab, tabIcons.Teleports },
+		}
+		for _, target in ipairs(tabIconTargets) do
+			assert(setTabIcon(target[1], target[2]), "Tab icon label is unavailable")
+		end
 		budgetYield()
 		local settingsTab = Window.rfSettings
 		assert(settingsTab, "Rayfield Gen 2 Settings tab is unavailable")
@@ -968,11 +1015,18 @@ foxnameMM2Runtime.rayfield = Rayfield
 			if value == "" then
 				return ""
 			end
-			if value:match("^%d+$") then
-				return "rbxassetid://" .. value
+
+			local assetId = value:match("^(%d+)$") or value:match("^rbxassetid://(%d+)$")
+			if not assetId then
+				local host = value:match("^https?://([^/%?#]+)")
+				host = host and host:lower()
+				if host == "roblox.com" or host == "www.roblox.com" or host == "assetdelivery.roblox.com" then
+					assetId = value:match("[?&]id=(%d+)")
+				end
 			end
-			if value:match("^rbxassetid://") or value:match("^https?://") then
-				return value
+
+			if assetId then
+				return "rbxassetid://" .. assetId
 			end
 			return nil
 		end
@@ -1018,15 +1072,15 @@ foxnameMM2Runtime.rayfield = Rayfield
 		})
 		budgetYield()
 		Tabs.Settings:CreateInput({
-			name = "Background ID / URL",
+			name = "Background Image ID / URL",
 			flag = "Settings_CustomBackground",
-			Placeholder = "rbxassetid://1234567890 or https://...",
+			Placeholder = "Roblox image asset ID or Roblox asset URL",
 			callback = function(input)
 				local imageId = normalizeBackground(tostring(input or ""))
 				if imageId == nil then
 					Window:Notify({
-						Title = "Invalid URL",
-						Content = "Use a numeric Roblox asset ID or an https URL",
+						Title = "Invalid Image ID",
+						Content = "Use a numeric image asset ID or a Roblox asset URL with an id parameter.",
 						Duration = 2,
 					})
 					return
@@ -1739,7 +1793,7 @@ Hub.InvisibilityButtonState = {
 	enabled = false,
 	size = "Medium",
 	shape = "Square",
-	position = UDim2.new(0.84, 0, 0.71, 0),
+	position = UDim2.new(0.66, 0, 0.62, 0),
 	draggable = false,
 	gui = nil,
 	button = nil,
@@ -1751,8 +1805,6 @@ Hub.InvisibilityButtonState = {
 	start = nil,
 	startPos = nil,
 	dragging = false,
-	iconColor = Color3.fromRGB(255, 132, 164),
-	outlineColor = Color3.fromRGB(255, 190, 214),
 }
 
 Hub.NoclipButtonState = {
@@ -1805,6 +1857,8 @@ Hub.TouchButtons = {
 	AimToggleControl = nil,
 	FlyToggleControl = nil,
 	NoclipToggleControl = nil,
+	InvisibilityToggleControl = nil,
+	SyncingInvisibilityToggle = false,
 	AutoShootToggleControl = nil,
 	ThrowKnifeToggleControl = nil,
 	Theme = {
@@ -1819,7 +1873,6 @@ Hub.TouchButtons = {
 	remoteIconLoading = {},
 	remoteIconFailed = {},
 	iconFallback = {
-		default = "rbxassetid://130359823580534",
 		eye = "rbxassetid://100033680381365",
 		target = "rbxassetid://87563802520297",
 		hand = "rbxassetid://130703864968637",
@@ -1828,7 +1881,6 @@ Hub.TouchButtons = {
 		slice = "rbxassetid://95810504278179",
 		crosshair = "rbxassetid://134242818164054",
 		send = "rbxassetid://97136202386756",
-		circle = "rbxassetid://130359823580534",
 	},
 	Icons = {
 		XRay = "eye",
@@ -1841,6 +1893,7 @@ Hub.TouchButtons = {
 		["Auto Shoot"] = "crosshair",
 		AutoShoot = "crosshair",
 		Fly = "rocket",
+		Invisibility = "eye-off",
 		Noclip = "grid-3x3",
 	},
 	RemoteIcons = {
@@ -12527,17 +12580,22 @@ do
 			return
 		end
 
-		local str = Hub.TouchButtons.Icons[arg2] or "circle"
+		local str = Hub.TouchButtons.Icons[arg2]
+		if not str then
+			arg.Image = ""
+			arg.ImageRectSize = Vector2.zero
+			arg.ImageRectOffset = Vector2.zero
+			return
+		end
 		local v11 = Hub.TouchButtons.iconCache[str]
 
 		if not v11 then
-			local v12 = Hub.TouchButtons.iconFallback[str]
-			local flag7 = v12 ~= nil
-			arg.Image = v12 or Hub.TouchButtons.iconFallback.default
+			local fallbackImage = Hub.TouchButtons.iconFallback[str]
+			arg.Image = fallbackImage or ""
 			arg.ImageRectSize = Vector2.zero
 			arg.ImageRectOffset = Vector2.zero
 
-			if not flag7 then
+			if not fallbackImage then
 				Hub.TouchButtons.LoadLucideIcons()
 			end
 		else
@@ -12679,10 +12737,6 @@ do
 				tbl7[icon] = true
 				table.insert(tbl8, icon)
 			end
-		end
-
-		if not tbl7.circle then
-			table.insert(tbl8, "circle")
 		end
 
 		for _, v9 in ipairs(tbl8) do
@@ -13783,6 +13837,24 @@ do
 		end)
 	end
 
+	local function syncInvisibilityUi()
+		local enabled = Hub.InvisibilityEnabled == true
+		if Hub.TouchButtons and Hub.TouchButtons.UpdateText then
+			Hub.TouchButtons.UpdateText(Hub.InvisibilityButtonState, "Invisibility", enabled)
+		end
+
+		local touchButtons = Hub.TouchButtons
+		local control = touchButtons and touchButtons.InvisibilityToggleControl
+		if control and control.value ~= enabled and type(control.Set) == "function" then
+			touchButtons.SyncingInvisibilityToggle = true
+			local ok = pcall(control.Set, control, enabled)
+			touchButtons.SyncingInvisibilityToggle = false
+			if not ok then
+				pcall(control.Set, control, enabled, true)
+			end
+		end
+	end
+
 	fn35 = function()
 		local character_ = localPlayer.Character or localPlayer.CharacterAdded:Wait()
 
@@ -13802,17 +13874,25 @@ do
 		fn42(character_)
 	end
 
-	fn36 = function(arg)
-		if arg == Hub.InvisibilityEnabled then
-			return
+	fn36 = function(arg, source)
+		local enabled = arg and true or false
+		if source ~= "avoid-murderer"
+			and not (Hub.TouchButtons and Hub.TouchButtons.SyncingInvisibilityToggle)
+			and Hub.AvoidMurderer then
+			Hub.AvoidMurderer.invisibilityActive = false
 		end
-		Hub.InvisibilityEnabled = arg and true or false
 
-		if Hub.InvisibilityEnabled then
-			fn35()
-		else
-			fn41()
+		if enabled ~= Hub.InvisibilityEnabled then
+			Hub.InvisibilityEnabled = enabled
+			if enabled then
+				fn35()
+			else
+				fn41()
+			end
 		end
+
+		syncInvisibilityUi()
+		return Hub.InvisibilityEnabled
 	end
 end
 
@@ -17068,11 +17148,20 @@ tbl2.Sheriff:CreateKeybind({
 	end
 	})
 
-Tabs.Movement:CreateToggle({
+Hub.TouchButtons.InvisibilityToggleControl = Tabs.Movement:CreateToggle({
 	name = "Invisibility",
 	flag = "General_Invisibility",
 	callback = function(arg)
 		fn36(arg)
+	end
+	})
+
+Tabs.Movement:CreateToggle({
+	name = "Invisibility Button",
+	flag = "LocalPlayer_InvisibilityButton",
+	value = false,
+	callback = function(arg)
+		Hub.TouchButtons.ToggleInvisibilityButton(arg)
 	end
 	})
 
@@ -18070,15 +18159,6 @@ Tabs.LocalPlayer:CreateToggle({
 	end
 	})
 
-
-Tabs.LocalPlayer:CreateToggle({
-	name = "Invisibility Button",
-	flag = "LocalPlayer_InvisibilityButton",
-	value = false,
-	callback = function(arg)
-		Hub.TouchButtons.ToggleInvisibilityButton(arg)
-	end
-	})
 
 Tabs.LocalPlayer:CreateDropdown({
 	name = "Invisibility Button Size",
@@ -20181,75 +20261,90 @@ range = { 2, 50 },
 		callback = function(arg)
 			local avoidMurderer = Hub.AvoidMurderer
 			avoidMurderer.enabled = arg and true or false
-			avoidMurderer.nextInvisibilityAt = 0
-			avoidMurderer.invisibilityActive = false
-			avoidMurderer.accumulator = 0
 
 			if avoidMurderer.connection then
 				avoidMurderer.connection:Disconnect()
 				avoidMurderer.connection = nil
 			end
 
-			if not avoidMurderer.enabled then
-				if avoidMurderer.invisibilityActive and Hub.InvisibilityEnabled then
-					avoidMurderer.invisibilityActive = false
-					if type(fn36) == "function" then
-						fn36(false)
-					end
+			local function releaseAvoidInvisibility()
+				if not avoidMurderer.invisibilityActive then
+					return
 				end
+				avoidMurderer.invisibilityActive = false
+				if Hub.InvisibilityEnabled and type(fn36) == "function" then
+					fn36(false, "avoid-murderer")
+				end
+			end
+
+			if not avoidMurderer.enabled then
+				releaseAvoidInvisibility()
+				avoidMurderer.nextInvisibilityAt = 0
+				avoidMurderer.accumulator = 0
 				return
 			end
 
+			avoidMurderer.nextInvisibilityAt = 0
+			avoidMurderer.accumulator = 0
 			avoidMurderer.connection = RunService.Heartbeat:Connect(function(deltaTime)
 				avoidMurderer.accumulator = avoidMurderer.accumulator + deltaTime
 				if avoidMurderer.accumulator < 0.15 then
 					return
 				end
 				avoidMurderer.accumulator = 0
-				if os.clock() < (avoidMurderer.nextInvisibilityAt or 0) then
-					return
-				end
+
 				if type(Hub.RoleState.cache) ~= "table" or next(Hub.RoleState.cache) == nil then
 					Hub.RoleState.Sync(false)
 				end
 				if not Hub.RoundState.active or not Hub.CoinFarm.IsLocalPlayerInRound() then
+					releaseAvoidInvisibility()
 					return
 				end
+
 				local myRole = Hub.CoinFarm.GetCachedRole(localPlayer)
 				if myRole == "Murderer" or myRole == "Zombie" then
+					releaseAvoidInvisibility()
 					return
 				end
+
 				local character_ = localPlayer.Character
 				local humanoid = character_ and character_:FindFirstChildOfClass("Humanoid")
 				character_ = character_ and character_:FindFirstChild("HumanoidRootPart")
 				if not humanoid or humanoid.Health <= 0 or not character_ then
+					releaseAvoidInvisibility()
 					return
 				end
-				local v12 = Hub.CoinFarm.GetMurdererRoot(character_.Position)
-				local murdHum = v12 and v12.Parent and v12.Parent:FindFirstChildOfClass("Humanoid")
-				local curDist = v12 and (v12.Position - character_.Position).Magnitude or math.huge
-				if not v12 or (murdHum and murdHum.Health <= 0) or curDist > avoidMurderer.distance then
+
+				local murdererRoot = Hub.CoinFarm.GetMurdererRoot(character_.Position)
+				local murdererHumanoid = murdererRoot and murdererRoot.Parent and murdererRoot.Parent:FindFirstChildOfClass("Humanoid")
+				if not murdererRoot or (murdererHumanoid and murdererHumanoid.Health <= 0) then
+					releaseAvoidInvisibility()
 					return
 				end
+
+				local distance = (murdererRoot.Position - character_.Position).Magnitude
+				local triggerDistance = math.max(tonumber(avoidMurderer.distance) or 35, 10)
 				if avoidMurderer.invisibilityActive then
-					if curDist > avoidMurderer.distance + 12 then
+					if not Hub.InvisibilityEnabled then
 						avoidMurderer.invisibilityActive = false
-						if Hub.InvisibilityEnabled and type(fn36) == "function" then
-							fn36(false)
-						end
+						return
+					end
+					if distance > triggerDistance + 12 then
+						releaseAvoidInvisibility()
 					end
 					return
 				end
-				if Hub.InvisibilityEnabled then
+
+				if distance > triggerDistance or os.clock() < (avoidMurderer.nextInvisibilityAt or 0) or Hub.InvisibilityEnabled then
 					return
 				end
+				if type(fn36) ~= "function" then
+					return
+				end
+
 				avoidMurderer.nextInvisibilityAt = os.clock() + 1.2
 				avoidMurderer.invisibilityActive = true
-				if type(fn36) == "function" then
-					fn36(true)
-				elseif Hub.TouchButtons and type(Hub.TouchButtons.ToggleInvisibilityButton) == "function" then
-					Hub.TouchButtons.ToggleInvisibilityButton(true)
-				end
+				fn36(true, "avoid-murderer")
 				if not Hub.InvisibilityEnabled then
 					avoidMurderer.invisibilityActive = false
 				end
