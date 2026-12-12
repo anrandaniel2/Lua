@@ -892,22 +892,25 @@ foxnameMM2Runtime.rayfield = Rayfield
 	local str3 = "https://discord.gg/" .. str2
 	local str4 = "https://discord.com/api/v10/invites/" .. str2 .. "?with_counts=true&with_expiration=true"
 
-	local v11 = Tabs.Discord:CreateText({
+	Tabs.Discord:CreateText({
 		name = "Foxname Community",
 		text = "Loading Discord information...",
 	})
-	if not v11.iconLabel then
-		local iconLabel = Instance.new("ImageLabel")
-		iconLabel.Name = "Icon"
-		iconLabel.BackgroundTransparency = 1
-		iconLabel.LayoutOrder = 0
-		iconLabel.Parent = v11.titleRow
-		v11.iconLabel = iconLabel
+	local v11 = Tabs.Discord.elements[#Tabs.Discord.elements]
+	if v11 then
+		if not v11.iconLabel then
+			local iconLabel = Instance.new("ImageLabel")
+			iconLabel.Name = "Icon"
+			iconLabel.BackgroundTransparency = 1
+			iconLabel.LayoutOrder = 0
+			iconLabel.Parent = v11.titleRow
+			v11.iconLabel = iconLabel
 	end
-	v11.SetImage = function(_, image, size)
-		if v11.iconLabel then
-			v11.iconLabel.Image = image
-			v11.iconLabel.Size = UDim2.fromOffset(size or 16, size or 16)
+		v11.SetImage = function(_, image, size)
+			if v11.iconLabel then
+				v11.iconLabel.Image = image
+				v11.iconLabel.Size = UDim2.fromOffset(size or 16, size or 16)
+	end
 	end
 	end
 
@@ -927,6 +930,9 @@ foxnameMM2Runtime.rayfield = Rayfield
 	end
 
 	local function fn24(arg, arg2)
+		if not v11 then
+			return false
+	end
 		if arg then
 			local guild = arg.guild
 			local icon = type(guild.icon) == "string"
@@ -16937,13 +16943,17 @@ Tabs.Farm:CreateSection({
  name = "Coin Farm"
 	})
 
-Hub.CoinFarm.statsControl = Tabs.Farm:CreateText({
+Tabs.Farm:CreateText({
 	name = "Coin Farm Statistics",
 	text = [[Status: Disabled
 Total Collected Coins: 0
 Total Earned XP: 0
 Role: Unknown]],
 	})
+	local farmStatsElement = Tabs.Farm.elements[#Tabs.Farm.elements]
+	if farmStatsElement then
+		Hub.CoinFarm.statsControl = farmStatsElement
+	end
 
 Hub.CoinFarm.RefreshStats()
 
